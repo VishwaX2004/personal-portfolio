@@ -26,9 +26,9 @@
   },
   "name": "vishwa-portfolio",
   "scripts": {
-    "dev": "next dev -H 127.0.0.1",
+    "dev": "next dev",
     "build": "next build",
-    "start": "next start -H 127.0.0.1",
+    "start": "next start",
     "lint": "eslint app lib scripts",
     "check": "tsc --noEmit",
     "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",

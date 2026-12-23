@@ -353,7 +353,7 @@ export default function Hero({
   );
   const parts = role.split(" ");
   return (
-    <section id="home" className="waiting" ref={root} suppressHydrationWarning>
+    <section id="home" className="waiting" ref={root}>
       <header className="chrome">
         <a className="brand" href="#home" onClick={() => toggle(false)}>
           {name}
