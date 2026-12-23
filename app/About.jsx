@@ -13,9 +13,9 @@ export default function About({ profile }) {
     <section
       id="about"
       aria-labelledby="about-name"
-      className="mx-auto w-[min(87%,1240px)] py-[clamp(12px,5vw,8px)]"
+      className="mx-auto flex min-h-[calc(100svh_-_72px)] w-[min(87%,1240px)] flex-col justify-center py-[clamp(12px,2.6svh,36px)] compact:-scroll-mt-3 compact:min-h-[calc(100svh_-_60px)] short:-scroll-mt-[26px] short:min-h-[calc(100svh_-_46px)] max-md:w-[92%] max-md:py-[1.5svh] [@media(max-height:620px)]:py-1 short:w-[94%]"
     >
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-5 max-md:[@media(max-height:620px)]:hidden short:hidden">
         <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
           About me
         </span>
@@ -24,29 +24,29 @@ export default function About({ profile }) {
           01
         </span>
       </div>
-      <div className="mt-12 grid grid-cols-[0.92fr_1.08fr] items-start gap-[6vw] compact:mt-8 compact:grid-cols-1 compact:gap-9">
+      <div className="mt-[clamp(16px,4svh,48px)] grid grid-cols-[0.92fr_1.08fr] items-start gap-[6vw] max-md:mt-[2svh] max-md:grid-cols-1 max-md:gap-[2svh] max-md:[@media(max-height:620px)]:mt-0 short:mt-0 short:grid-cols-[0.8fr_1.2fr] short:gap-[3vw]">
         <div data-reveal>
           <h2
             id="about-name"
-            className="text-[clamp(38px,5.65vw,82px)] leading-[1.02] font-[720] tracking-[-0.065em] compact:text-[clamp(36px,12vw,76px)]"
+            className="text-[clamp(38px,5.65vw,82px)] leading-[1.02] font-[720] tracking-[-0.065em] max-md:text-[clamp(30px,min(9vw,5svh),54px)] max-md:[@media(max-height:620px)]:text-[7.5vw] short:text-[4.8vw]!"
           >
-            {first}
-            <span className="block bg-[linear-gradient(#f6f7fa_12%,#959ba5_95%)] bg-clip-text pb-[0.09em] text-transparent">
+            {first}{" "}
+            <span className="block max-md:[@media(max-height:620px)]:inline short:block! bg-[linear-gradient(#f6f7fa_12%,#959ba5_95%)] bg-clip-text pb-[0.09em] text-transparent">
               {last.join(" ")}
             </span>
           </h2>
-          <div className="mt-5 flex items-center gap-2 text-[15px] text-zinc-400">
+          <div className="mt-[2svh] flex items-center gap-2 text-[15px] max-md:mt-1 max-md:text-sm text-zinc-400">
             <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
             {about.city}, {profile.location}
           </div>
-          <div className="mt-8 flex flex-wrap gap-3 compact:mt-5">
+          <div className="mt-[3svh] flex flex-wrap gap-3 max-md:mt-[1.4svh] max-md:gap-2">
             {[["LinkedIn", linkedin], ["GitHub", about.github]].map(([label, href]) => (
               <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 sm:gap-3 rounded-full border border-white/30 px-3 sm:px-5 py-3 text-sm font-medium hover:border-white hover:bg-white hover:text-black"
+                className="group inline-flex items-center gap-2 sm:gap-3 rounded-full border border-white/30 px-3 lg:px-5 py-3 max-md:py-2 text-sm font-medium hover:border-white hover:bg-white hover:text-black"
               >
                 <svg
                   aria-hidden="true"
@@ -63,32 +63,32 @@ export default function About({ profile }) {
                 <ArrowUpRight
                   aria-hidden="true"
                   size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="short:hidden transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </a>
             ))}
           </div>
         </div>
         <div className="min-w-0" data-reveal>
-          <p className="max-w-[32ch] text-[clamp(23px,2.25vw,34px)] leading-[1.23] font-medium tracking-[-0.04em] text-balance">
+          <p className="max-w-[32ch] text-[clamp(20px,min(2.25vw,4svh),34px)] leading-[1.23] font-medium tracking-[-0.04em] text-balance short:text-lg">
             I’m a full-stack developer and the founder of {about.company}.
           </p>
-          <p className="mt-5 max-w-[58ch] text-[clamp(16px,1.2vw,18px)] leading-[1.7] tracking-[-0.012em] text-zinc-400">
+          <p className="mt-[2svh] max-w-[58ch] max-md:mt-2 max-md:text-[14px] max-md:leading-[1.45] short:text-sm short:leading-snug text-[clamp(16px,1.2vw,18px)] leading-[1.7] tracking-[-0.012em] text-zinc-400">
             {profile.bio}
           </p>
-          <ul className="mt-7 divide-y divide-white/10 border-y border-white/10">
+          <ul className="mt-[2.5svh] max-md:mt-[1.5svh] divide-y divide-white/10 border-y border-white/10">
             {facts.map(({ Icon, title, detail }) => (
-              <li key={title} className="flex items-center gap-4 py-4">
+              <li key={title} className="flex items-center gap-3 py-[clamp(8px,1.8svh,16px)] max-md:py-[1.1svh] short:py-1">
                 <Icon
                   aria-hidden="true"
                   className="size-[22px] shrink-0 text-zinc-400"
                   strokeWidth={1.5}
                 />
                 <div>
-                  <h3 className="text-[15px] leading-snug font-medium tracking-tight text-zinc-100">
+                  <h3 className="text-[15px] max-md:text-sm short:text-sm leading-snug font-medium tracking-tight text-zinc-100">
                     {title}
                   </h3>
-                  <p className="mt-1 text-[13px] text-zinc-400">{detail}</p>
+                  <p className="mt-1 max-md:mt-0 short:mt-0 text-[13px] text-zinc-400">{detail}</p>
                 </div>
               </li>
             ))}

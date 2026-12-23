@@ -48,35 +48,31 @@ export default function Hero({ name, short, role, portrait }) {
       const params = new URLSearchParams(location.search);
       const debug =
         process.env.NODE_ENV === "development" && params.has("seek");
-      let seen = false;
-      try {
-        seen = !!sessionStorage.getItem("seen");
-      } catch {}
       const play =
         debug ||
         (process.env.NODE_ENV === "development" && params.has("replay")) ||
-        (!reduced && !seen && !location.hash && scrollY < 5);
-      const finish = () => {
-        timeline.current?.progress(1).pause();
-        if (timeline.current) el.classList.remove("waiting");
-        try {
-          sessionStorage.setItem("seen", "1");
-        } catch {}
-      };
+        (!reduced &&
+          (!location.hash || location.hash === "#home") &&
+          scrollY < 5);
+      const finish = () => timeline.current?.progress(1).pause();
       let disposed = false;
-      function build(start) {
+      let lastWidth, lastHeight;
+      function build(start, resumeAt = 0) {
         const w = el.clientWidth,
           h = el.clientHeight,
-          small = w <= 760 || h > w;
+          portraitLayout = h >= w;
+        lastWidth = w;
+        lastHeight = h;
+        // Keep the swing, bounce and letter arcs in one scaled coordinate system.
         const scale = Math.min(
-          (w / 1440) * (small ? 1.28 : 1),
+          w / (portraitLayout ? 1125 : 1440),
           (h / 810) * 1.22,
         );
         const cap = 143 * scale,
-          cy = h * (small ? 0.337 : 0.456),
-          base = h * 0.505;
-        const pivot = w * 0.52,
-          py = h * 0.647;
+          base = h * 0.505,
+          pivot = w * 0.52,
+          py = base + 115 * scale,
+          cy = h * 0.456;
         const states = [
           short,
           ...Array.from(
@@ -98,14 +94,7 @@ export default function Hero({ name, short, role, portrait }) {
             return left - 6 * unit;
           });
         });
-        const tl = gsap.timeline({
-          paused: true,
-          onComplete: () => {
-            try {
-              sessionStorage.setItem("seen", "1");
-            } catch {}
-          },
-        });
+        const tl = gsap.timeline({ paused: true });
         timeline.current = tl;
         tl.addLabel("drop", 0)
           .set(".skip", { autoAlpha: 1 }, 0)
@@ -114,7 +103,7 @@ export default function Hero({ name, short, role, portrait }) {
             ".ball",
             {
               x: pivot,
-              y: -60,
+              y: -60 * scale,
               width: 47 * scale,
               height: 47 * scale,
               xPercent: -50,
@@ -142,7 +131,7 @@ export default function Hero({ name, short, role, portrait }) {
           )
           .to(
             ".ball",
-            { y: h * 0.55, duration: 0.27, ease: "power2.out" },
+            { y: py - 79 * scale, duration: 0.27, ease: "power2.out" },
             0.35,
           )
           .to(".ball", { y: py, duration: 0.33, ease: "power2.in" }, 0.62)
@@ -281,10 +270,10 @@ export default function Hero({ name, short, role, portrait }) {
             { y: 0, autoAlpha: 1, duration: 0.32 },
             4.88,
           )
-          .set(".skip", { autoAlpha: 0 }, 5.2);
+          .set(".skip", { autoAlpha: 0 }, 3.97);
         el.classList.remove("waiting");
         if (start && debug) tl.seek(Number(params.get("seek")) || 0);
-        else if (start) tl.play(0);
+        else if (start) tl.play(resumeAt);
         else finish();
       }
       let cancelled = false;
@@ -293,19 +282,33 @@ export default function Hero({ name, short, role, portrait }) {
         finish();
       }
       function resize() {
-        timeline.current?.kill();
-        build(false);
+        const previous = timeline.current;
+        if (
+          !previous ||
+          disposed ||
+          (lastWidth === el.clientWidth && lastHeight === el.clientHeight)
+        )
+          return;
+        const time = previous.time();
+        const running = !previous.paused() && previous.progress() < 1;
+        previous.revert();
+        build(running || debug, time);
       }
       function key(e) {
         if (["Escape", "Tab", "PageDown", "ArrowDown", " "].includes(e.key))
           stop();
       }
-      const events = ["wheel", "touchmove", "scroll"];
+      const events = ["wheel", "touchmove"];
+      function onScroll() {
+        if (scrollY > 4) stop();
+      }
       events.forEach((s) =>
         window.addEventListener(s, stop, { passive: true, once: true }),
       );
       window.addEventListener("keydown", key);
-      window.addEventListener("resize", resize);
+      const observer = new ResizeObserver(resize);
+      observer.observe(el);
+      window.addEventListener("scroll", onScroll, { passive: true });
       Promise.race([
         document.fonts.load('900 200px "Inter Variable"'),
         new Promise((r) => setTimeout(r, 900)),
@@ -331,10 +334,12 @@ export default function Hero({ name, short, role, portrait }) {
         );
       return () => {
         disposed = true;
-        timeline.current?.kill();
+        timeline.current?.revert();
+        timeline.current = null;
         events.forEach((s) => window.removeEventListener(s, stop));
         window.removeEventListener("keydown", key);
-        window.removeEventListener("resize", resize);
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
       };
     },
     { scope: root },
@@ -346,7 +351,7 @@ export default function Hero({ name, short, role, portrait }) {
       className="waiting group relative h-svh overflow-clip bg-[radial-gradient(ellipse_at_50%_56%,#161819,transparent_65%)] [&.waiting>*]:invisible [&.waiting>*]:animate-[recover_10ms_2s_forwards] motion-reduce:[&.waiting>*]:[animation-delay:0s] compact:after:absolute compact:after:inset-x-0 compact:after:bottom-0 compact:after:h-[22%] compact:after:bg-linear-to-b compact:after:from-transparent compact:after:to-[#030404] compact:after:pointer-events-none"
       ref={root}
     >
-      <header className="chrome fixed top-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-[#ffffff18] bg-[#030404ee] px-[3.1vw] uppercase transition-all duration-300 hover:border-[#ffffff2a] hover:bg-[#1a1a1cee] compact:h-[60px] compact:px-[5%] short:h-[46px]">
+      <header className="chrome fixed top-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-[#ffffff18] bg-[#030404] px-[3.1vw] uppercase transition-all duration-300 hover:border-[#ffffff2a] hover:bg-[#1a1a1c] compact:h-[60px] compact:px-[5%] short:h-[46px]">
         <a
           className="text-[clamp(16px,1.4vw,24px)] font-[850] tracking-[-0.055em] transition-colors duration-300 hover:text-[#f2f1ec]"
           href="#home"
@@ -406,32 +411,30 @@ export default function Hero({ name, short, role, portrait }) {
           </span>
         ))}
       </div>
-      <Image
-        className="portrait pointer-events-none absolute bottom-0 left-1/2 h-[min(85.8svh,49vw)] w-auto max-w-[37vw] -translate-x-1/2 object-contain object-bottom compact:h-[60svh] compact:max-h-[114vw] compact:max-w-[90%] short:h-[80svh] [@media(min-width:761px)_and_(orientation:landscape)_and_(max-aspect-ratio:13/10)]:max-h-[70svh]"
-        alt={src === "/me.png" ? "Illustrated silhouette" : name}
-        src={src}
-        onError={() => change("/me.png")}
-        priority
-        width={514}
-        height={695}
-      />
-      <div className="role absolute top-[60.6%] -translate-y-1/2 compact:top-auto compact:bottom-[4svh] compact:z-[2] compact:translate-y-0 short:bottom-[3svh] short:top-auto short:translate-y-0 left-[15.7%] text-[min(1.74vw,3.1svh)] tracking-[-0.045em] compact:left-[5vw] compact:text-[clamp(16px,4.2vw,25px)] compact:leading-[1.13] short:left-[5%] [&_i]:font-[350] [&_i]:text-[#d7d8db] compact:[&_i]:block">
-        <b>{parts.slice(0, -1).join(" ")}</b> <i>{parts.at(-1)}</i>
+      <div className="portrait pointer-events-none absolute inset-x-0 bottom-0 flex h-[80.4%] justify-center">
+        <Image
+          className="aspect-square h-full w-auto max-w-none shrink-0 object-contain object-bottom"
+          alt={src === "/me.png" ? "Illustrated silhouette" : name}
+          src={src}
+          onError={() => change("/me.png")}
+          priority
+          width={1254}
+          height={1254}
+        />
       </div>
-      <div className="actions absolute top-[60.6%] -translate-y-1/2 compact:top-auto compact:bottom-[4svh] compact:z-[2] compact:translate-y-0 short:bottom-[3svh] short:top-auto short:translate-y-0 left-[69.8%] flex items-center gap-[9px] max-[901px]:left-[69%] compact:left-auto compact:right-[5vw] short:left-auto short:right-[5%] compact:[&_a]:min-h-[38px]">
-        <a
-          className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#aaaaac] min-h-[43px] text-sm tracking-[-0.02em] hover:bg-[#f2f1ec] hover:text-[#101010] w-[43px] flex-none [&_svg]:w-5 compact:w-[38px]"
-          aria-label="About me"
-          href="#about"
-        >
-          <ArrowDownRight />
-        </a>
-        <a
-          className="min-w-[112px] max-[901px]:min-w-[88px] max-[901px]:px-4 compact:min-w-auto inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#aaaaac] min-h-[43px] text-sm tracking-[-0.02em] hover:bg-[#f2f1ec] hover:text-[#101010] px-[25px]"
-          href="#contact"
-        >
-          Contact
-        </a>
+      <div className="contents [@media(max-width:1024px),(orientation:portrait),(max-height:500px)]:flex absolute inset-x-0 bottom-0 z-[2] items-center justify-between gap-14 bg-linear-to-t from-black/90 via-black/55 to-transparent px-[6%] pt-[8svh] pb-[max(4svh,env(safe-area-inset-bottom))] max-[480px]:flex-col max-[480px]:justify-center short:pb-3 short:pt-6">
+        <div className="role text-[clamp(17px,2.6vw,23px)] leading-tight tracking-[-0.04em] max-[480px]:text-xl [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:absolute top-[60.6%] left-[15.7%] [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:-translate-y-1/2 [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:text-[min(1.74vw,3.1svh)]">
+          <b>{parts.slice(0, -1).join(" ")}</b>{" "}
+          <i className="font-[350] text-[#d7d8db]">{parts.at(-1)}</i>
+        </div>
+        <div className="actions flex items-center gap-2.5 [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:absolute top-[60.6%] left-[69.8%] [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:-translate-y-1/2 [&_a]:inline-flex [&_a]:h-11 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-full [&_a]:border [&_a]:border-[#aaaaac] [&_a]:text-sm [&_a]:tracking-[-0.02em] [&_a:hover]:bg-[#f2f1ec] [&_a:hover]:text-[#101010]">
+          <a className="w-11" aria-label="About me" href="#about">
+            <ArrowDownRight size={20} />
+          </a>
+          <a className="min-w-28 px-5 max-[480px]:min-w-36" href="#contact">
+            Contact
+          </a>
+        </div>
       </div>
       <button
         className="skip absolute right-[4vw] bottom-[25px] invisible opacity-0 compact:z-[3] font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]"

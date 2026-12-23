@@ -17,8 +17,8 @@ import Image from "next/image";
 export function Skills({ skills }) {
   const [paused, set] = useState(false);
   return (
-    <div className="mt-14 compact:mt-10 [&>div:first-child]:mb-4">
-      <div className="flex justify-between items-center">
+    <div className="mt-[clamp(12px,4svh,56px)] max-md:mt-[1.5svh] [&>div:first-child]:mb-[1svh] max-md:[&>div:first-child]:mb-0 [@media(max-height:620px)]:grid [@media(max-height:620px)]:grid-cols-[auto_minmax(0,1fr)] [@media(max-height:620px)]:items-center [@media(max-height:620px)]:gap-2 [@media(max-height:620px)]:mt-1">
+      <div className="flex justify-between items-center gap-2">
         <small className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
           Tech stack
         </small>
@@ -30,10 +30,10 @@ export function Skills({ skills }) {
           {paused ? <Play size={16} /> : <Pause size={16} />}
         </button>
       </div>
-      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%_94%,transparent)] motion-reduce:[mask-image:none]">
+      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%_94%,transparent)] motion-reduce:[mask-image:none] motion-reduce:overflow-x-auto">
         <div
           className={
-            "flex w-max animate-[roll_44s_linear_infinite] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:animate-none " +
+            "flex w-max animate-[roll_44s_linear_infinite] motion-reduce:animate-none " +
             (paused ? "[animation-play-state:paused]" : "")
           }
         >
@@ -41,7 +41,7 @@ export function Skills({ skills }) {
             <span
               key={i}
               aria-hidden={i >= skills.length}
-              className="m-1 rounded-full border border-white/15 px-5 py-2.5 text-sm text-zinc-300 compact:px-4 compact:py-2 motion-reduce:aria-hidden:hidden"
+              className="m-1 rounded-full border border-white/15 px-5 py-2.5 text-sm text-zinc-300 compact:px-4 compact:py-1.5 short:py-1 motion-reduce:aria-hidden:hidden"
             >
               {skill}
             </span>
