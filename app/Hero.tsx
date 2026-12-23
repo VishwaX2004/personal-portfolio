@@ -279,8 +279,8 @@ export default function Hero({
             { yPercent: 101, autoAlpha: 1 },
             {
               yPercent: 0,
-              duration: 0.77,
-              ease: (v: number) => 1 - (1 - v) ** 2.5,
+              duration: 1.2,
+              ease: "power2.out",
               immediateRender: false,
             },
             4.07,
@@ -353,7 +353,7 @@ export default function Hero({
   );
   const parts = role.split(" ");
   return (
-    <section id="home" className="waiting" ref={root}>
+    <section id="home" className="waiting" ref={root} suppressHydrationWarning>
       <header className="chrome">
         <a className="brand" href="#home" onClick={() => toggle(false)}>
           {name}
