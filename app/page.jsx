@@ -2,7 +2,8 @@ import { content } from "../lib/db.js";
 import { media } from "../lib/content.js";
 import Hero from "./Hero.jsx";
 import Work from "./Work.jsx";
-import { Skills, Services, Gallery, Contact } from "./Widgets.jsx";
+import About from "./About.jsx";
+import { Services, Gallery, Contact } from "./Widgets.jsx";
 import Game from "./Game.jsx";
 import Link from "next/link";
 export const dynamic = "force-dynamic";
@@ -16,29 +17,7 @@ export default async function Home() {
         role={p.role}
         portrait={media(p.portrait)}
       />
-      <section
-        id="about"
-        className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)]"
-      >
-        <div className="grid items-center gap-[6vw] compact:grid-cols-1 compact:gap-[34px] grid-cols-2">
-          <div data-reveal>
-            <small className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
-              About me
-            </small>
-            <h2 className="my-[22px] pb-[0.08em] text-[clamp(54px,8.1vw,138px)] font-[850] leading-[0.95] tracking-[-0.08em] compact:text-[13vw] bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)] bg-clip-text text-transparent">
-              Intro
-            </h2>
-          </div>
-          <div className="rounded-[20px] border border-[#ffffff19] p-[clamp(25px,3.6vw,60px)] bg-[#191a1bbb] text-[clamp(20px,2vw,35px)] leading-[1.4] tracking-[-0.045em] text-[#aaa] [&_span]:block [&_span]:mb-[0.4em] [&_span:first-child]:text-white">
-            {p.bio.split(/(?<=\.) /).map((s, i) => (
-              <span key={i} data-reveal>
-                {s}{" "}
-              </span>
-            ))}
-          </div>
-        </div>
-        <Skills skills={p.skills} />
-      </section>
+      <About profile={p} />
       <section
         id="service"
         className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)]"

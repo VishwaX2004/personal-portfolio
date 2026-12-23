@@ -346,16 +346,16 @@ export default function Hero({ name, short, role, portrait }) {
       className="waiting group relative h-svh overflow-clip bg-[radial-gradient(ellipse_at_50%_56%,#161819,transparent_65%)] [&.waiting>*]:invisible [&.waiting>*]:animate-[recover_10ms_2s_forwards] motion-reduce:[&.waiting>*]:[animation-delay:0s] compact:after:absolute compact:after:inset-x-0 compact:after:bottom-0 compact:after:h-[22%] compact:after:bg-linear-to-b compact:after:from-transparent compact:after:to-[#030404] compact:after:pointer-events-none"
       ref={root}
     >
-      <header className="chrome fixed top-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-[#ffffff18] bg-[#030404ee] px-[3.1vw] uppercase compact:h-[60px] compact:px-[5%] short:h-[46px]">
+      <header className="chrome fixed top-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-[#ffffff18] bg-[#030404ee] px-[3.1vw] uppercase transition-all duration-300 hover:border-[#ffffff2a] hover:bg-[#1a1a1cee] compact:h-[60px] compact:px-[5%] short:h-[46px]">
         <a
-          className="text-[clamp(16px,1.4vw,24px)] font-[850] tracking-[-0.055em]"
+          className="text-[clamp(16px,1.4vw,24px)] font-[850] tracking-[-0.055em] transition-colors duration-300 hover:text-[#f2f1ec]"
           href="#home"
           onClick={() => toggle(false)}
         >
           {name}
         </a>
         <button
-          className="hidden compact:block"
+          className="hidden compact:block transition-colors duration-300 hover:text-[#f2f1ec]"
           aria-label="Toggle navigation"
           aria-expanded={open}
           onClick={() => toggle(!open)}
@@ -372,7 +372,7 @@ export default function Hero({ name, short, role, portrait }) {
         >
           {links.map((l) => (
             <a
-              className="relative text-[#c6c6c6] hover:text-white aria-[current=location]:text-white aria-[current=location]:after:absolute aria-[current=location]:after:-bottom-[7px] aria-[current=location]:after:left-0 aria-[current=location]:after:h-px aria-[current=location]:after:w-full aria-[current=location]:after:bg-white compact:py-[14px] compact:aria-[current=location]:after:bottom-[6px] compact:aria-[current=location]:after:w-[22px]"
+              className="relative text-[#c6c6c6] transition-colors duration-300 hover:text-white aria-[current=location]:text-white aria-[current=location]:after:absolute aria-[current=location]:after:-bottom-[7px] aria-[current=location]:after:left-0 aria-[current=location]:after:h-px aria-[current=location]:after:w-full aria-[current=location]:after:bg-white aria-[current=location]:after:transition-all aria-[current=location]:after:duration-500 aria-[current=location]:after:ease-out compact:py-[14px] compact:aria-[current=location]:after:bottom-[6px] compact:aria-[current=location]:after:w-[22px]"
               key={l}
               href={"#" + l.toLowerCase()}
               aria-current={l === active ? "location" : undefined}
