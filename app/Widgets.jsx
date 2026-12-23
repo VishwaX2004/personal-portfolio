@@ -3,7 +3,6 @@ import { useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowDownRight,
   Pause,
   Play,
   X,
@@ -49,47 +48,6 @@ export function Skills({ skills }) {
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-export function Services({ rows }) {
-  const [selected, set] = useState(-1);
-  return (
-    <div
-      className="relative isolate mt-[66px] border-b border-[#333] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-[var(--size)] before:translate-y-[var(--band)] before:bg-[#d8d3c6] before:opacity-0 before:transition-[transform,opacity] before:duration-300 has-[button:hover]:before:opacity-100 motion-reduce:before:transition-none"
-      onPointerLeave={(e) => e.currentTarget.style.removeProperty("--band")}
-    >
-      {rows.map(([name, desc], i) => (
-        <button
-          className="grid w-full grid-cols-[8%_1fr_auto] items-center border-t border-[#333] px-[1vw] py-[2.1vw] text-left text-[clamp(20px,3.45vw,60px)] font-[680] tracking-[-0.055em] uppercase hover:text-black focus-visible:bg-[#d8d3c6] focus-visible:text-black aria-expanded:bg-[#d8d3c6] aria-expanded:text-black [&_svg]:size-[1em] [&:is(:hover,:focus-visible,[aria-expanded=true])_small]:text-inherit compact:grid-cols-[30px_1fr_auto] compact:px-[2px] compact:py-[23px] compact:text-[clamp(16px,4.4vw,28px)]"
-          onPointerEnter={(e) => {
-            e.currentTarget.parentElement?.style.setProperty(
-              "--size",
-              e.currentTarget.offsetHeight + "px",
-            );
-            e.currentTarget.parentElement?.style.setProperty(
-              "--band",
-              e.currentTarget.offsetTop + "px",
-            );
-          }}
-          key={name}
-          aria-expanded={selected === i}
-          onClick={() => set(selected === i ? -1 : i)}
-        >
-          <small className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
-            0{i + 1}
-          </small>
-          <span>
-            {name}
-            {selected === i && (
-              <span className="my-3 block text-base font-normal leading-[1.6] tracking-normal normal-case">
-                {desc}
-              </span>
-            )}
-          </span>
-          <ArrowDownRight />
-        </button>
-      ))}
     </div>
   );
 }

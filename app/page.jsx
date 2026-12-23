@@ -3,7 +3,8 @@ import { media } from "../lib/content.js";
 import Hero from "./Hero.jsx";
 import Work from "./Work.jsx";
 import About from "./About.jsx";
-import { Services, Gallery, Contact } from "./Widgets.jsx";
+import Services from "./Services.jsx";
+import { Gallery, Contact } from "./Widgets.jsx";
 import Game from "./Game.jsx";
 import Link from "next/link";
 export const dynamic = "force-dynamic";
@@ -18,20 +19,7 @@ export default async function Home() {
         portrait={media(p.portrait)}
       />
       <About profile={p} />
-      <section
-        id="service"
-        className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)]"
-      >
-        <h2
-          data-reveal
-          className="my-[22px] pb-[0.08em] text-[clamp(54px,8.1vw,138px)] font-[850] leading-[0.95] tracking-[-0.08em] compact:text-[13vw] bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)] bg-clip-text text-transparent text-right"
-        >
-          WHAT WE
-          <br />
-          CAN DO
-        </h2>
-        <Services rows={p.services} />
-      </section>
+      <Services rows={p.services} />
       <section
         id="project"
         className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)]"
