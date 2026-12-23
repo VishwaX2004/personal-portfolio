@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { MongoClient } from "mongodb";
+import {
+  projects,
+  projectSchema,
+  profile,
+  profileSchema,
+} from "../lib/content";
+import { POST } from "../app/api/contact/route";
+test("profile and four unpublished drafts", () => {
+  profileSchema.parse(profile);
+  assert.equal(projects.length, 4);
+  projects.forEach((p) =>
+    assert.equal(projectSchema.parse(p).published, false),
+  );
+});
+test("contact rejects invalid input and unavailable storage, persists valid input and throttles", async () => {
+  const body = {
+    email: "test@example.com",
+    name: "Local Test",
+    message: "Temporary integration test",
+  };
+  const send = (fields: object) =>
+    POST(
+      new Request("http://localhost/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+      }),
+    );
+  assert.equal((await send({})).status, 400);
+  assert.equal((await send({ ...body, website: "bot" })).status, 400);
+  process.env.DEMO_MODE = "true";
+  assert.equal((await send(body)).status, 503);
+  process.env.DEMO_MODE = "false";
+  process.env.MONGODB_URI = "mongodb://127.0.0.1:27139";
+  process.env.MONGODB_DB = "test_portfolio_" + Date.now();
+  const client = new MongoClient(process.env.MONGODB_URI);
+  const d = client.db(process.env.MONGODB_DB);
+  try {
+    for (let i = 0; i < 5; i++) assert.equal((await send(body)).status, 201);
+    assert.equal((await send(body)).status, 429);
+    assert.equal(
+      await d.collection("messages").countDocuments({ status: "new" }),
+      5,
+    );
+  } finally {
+    await d.dropDatabase();
+    await client.close();
+    await (await import("../lib/db")).closeDB();
+  }
+});
