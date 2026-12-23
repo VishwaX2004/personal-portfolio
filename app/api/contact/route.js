@@ -1,4 +1,4 @@
-import { db } from "../../../lib/db";
+import { db } from "../../../lib/db.js";
 import { z } from "zod";
 import { createHash } from "node:crypto";
 const schema = z.object({
@@ -7,8 +7,8 @@ const schema = z.object({
   message: z.string().trim().min(10).max(3000),
   website: z.literal("").optional(),
 });
-export async function POST(req: Request) {
-  const fail = (status: number) => Response.json({ ok: false }, { status });
+export async function POST(req) {
+  const fail = (status) => Response.json({ ok: false }, { status });
   if (!req.headers.get("content-type")?.includes("application/json"))
     return fail(415);
   if (Number(req.headers.get("content-length")) > 16000) return fail(413);
@@ -26,27 +26,23 @@ export async function POST(req: Request) {
     const key = createHash("sha256")
       .update(ip + Math.floor(Date.now() / 600000))
       .digest("hex");
-    const limit = await d
-      .collection<{ _id: string; count: number; expires: Date }>("limits")
-      .findOneAndUpdate(
-        { _id: key },
-        {
-          $inc: { count: 1 },
-          $setOnInsert: { expires: new Date(Date.now() + 1200000) },
-        },
-        { upsert: true, returnDocument: "after" },
-      );
+    const limit = await d.collection("limits").findOneAndUpdate(
+      { _id: key },
+      {
+        $inc: { count: 1 },
+        $setOnInsert: { expires: new Date(Date.now() + 1200000) },
+      },
+      { upsert: true, returnDocument: "after" },
+    );
     if (!limit || limit.count > 5) return fail(429);
     const { name, email, message } = input;
-    const result = await d
-      .collection("messages")
-      .insertOne({
-        name,
-        email,
-        message,
-        createdAt: new Date(),
-        status: "new",
-      });
+    const result = await d.collection("messages").insertOne({
+      name,
+      email,
+      message,
+      createdAt: new Date(),
+      status: "new",
+    });
     return result.acknowledged
       ? Response.json({ ok: true }, { status: 201 })
       : fail(503);

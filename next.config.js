@@ -1,5 +1,4 @@
-import type { NextConfig } from "next";
-const config: NextConfig = {
+const config = {
   devIndicators: false,
   turbopack: { root: process.cwd() },
   images: {

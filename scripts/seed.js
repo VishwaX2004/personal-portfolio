@@ -1,5 +1,5 @@
-import { db } from "../lib/db";
-import { profile, projects } from "../lib/content";
+import { db } from "../lib/db.js";
+import { profile, projects } from "../lib/content.js";
 async function seed() {
   const d = await db();
   await d.collection("profiles").createIndex({ key: 1 }, { unique: true });

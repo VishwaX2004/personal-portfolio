@@ -1,6 +1,6 @@
 # Vishwa Pramuditha | Portfolio
 
-Next.js App Router, TypeScript, Tailwind CSS, GSAP, MongoDB and Supabase Storage. Node 22.18 or newer is recommended. The local preview uses draft records and local artwork. No credentials ship in this source archive.
+Next.js App Router, JavaScript and JSX, Tailwind CSS, GSAP, MongoDB and Supabase Storage. Node 22.18 or newer is recommended. The local preview uses draft records and local artwork. No credentials ship in this source archive.
 
 ## Windows PowerShell
 
@@ -25,7 +25,7 @@ For a fresh copy run `npm.cmd ci`, copy .env.example to .env.local and set MONGO
 
 ## Content
 
-Edit lib/content.ts before first seeding. Running seed again adds missing records and keeps existing edits. After seeding, edit the main record in profiles and individual records in projects using MongoDB Compass. The profile supports email, phone, whatsapp (international digits), available and a socials object with HTTPS links. Keep the animated short name six letters long. Review the four examples, artwork, case studies, links and stack before setting published to true. Set PREVIEW_DRAFTS=false and DEMO_MODE=false for production. Development always previews drafts.
+Edit lib/content.js before first seeding. Running seed again adds missing records and keeps existing edits. After seeding, edit the main record in profiles and individual records in projects using MongoDB Compass. The profile supports email, phone, whatsapp (international digits), available and a socials object with HTTPS links. Keep the animated short name six letters long. Review the four examples, artwork, case studies, links and stack before setting published to true. Set PREVIEW_DRAFTS=false and DEMO_MODE=false for production. Development always previews drafts.
 
 The seed command indexes the profile key and project slug uniquely, sorts published work by order, indexes messages by creation date and expires rate limits. The contact form stores messages in the private messages collection. There is no public inbox, login or email relay. JWT credentials are unnecessary. Rate limits are five submissions per ten minutes per Vercel client address, shared locally.
 

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowDownRight, Menu, X } from "lucide-react";
@@ -8,19 +8,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 const links = ["Home", "About", "Service", "Project", "Components", "Contact"];
 const word = "PORTFOLIO";
-export default function Hero({
-  name,
-  short,
-  role,
-  portrait,
-}: {
-  name: string;
-  short: string;
-  role: string;
-  portrait: string;
-}) {
-  const root = useRef<HTMLElement>(null),
-    timeline = useRef<gsap.core.Timeline | null>(null);
+export default function Hero({ name, short, role, portrait }) {
+  const root = useRef(null),
+    timeline = useRef(null);
   const [open, toggle] = useState(false),
     [active, set] = useState("Home"),
     [src, change] = useState("/me.png");
@@ -37,7 +27,7 @@ export default function Hero({
           .pop() || "Home",
       );
     }
-    function key(e: KeyboardEvent) {
+    function key(e) {
       if (e.key === "Escape") toggle(false);
     }
     track();
@@ -50,10 +40,10 @@ export default function Hero({
   }, []);
   useGSAP(
     () => {
-      const el = root.current!,
+      const el = root.current,
         q = gsap.utils.selector(el);
-      const glyphs = q(".glyph") as HTMLElement[],
-        title = q(".title")[0] as HTMLElement;
+      const glyphs = q(".glyph"),
+        title = q(".title")[0];
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const params = new URLSearchParams(location.search);
       const debug =
@@ -74,7 +64,7 @@ export default function Hero({
         } catch {}
       };
       let disposed = false;
-      function build(start: boolean) {
+      function build(start) {
         const w = el.clientWidth,
           h = el.clientHeight,
           small = w <= 760 || h > w;
@@ -94,9 +84,9 @@ export default function Hero({
             (_, i) => word.slice(0, i + 1) + short.slice(i + 1),
           ),
         ];
-        const ctx = document.createElement("canvas").getContext("2d")!;
+        const ctx = document.createElement("canvas").getContext("2d");
         ctx.font = '900 200px "Inter Variable", Arial';
-        const width = (l: string) => ctx.measureText(l).width - 12;
+        const width = (l) => ctx.measureText(l).width - 12;
         const unit =
           (1030 * scale) / [...word].reduce((sum, l) => sum + width(l), 0);
         title.style.fontSize = 200 * unit + "px";
@@ -306,7 +296,7 @@ export default function Hero({
         timeline.current?.kill();
         build(false);
       }
-      function key(e: KeyboardEvent) {
+      function key(e) {
         if (["Escape", "Tab", "PageDown", "ArrowDown", " "].includes(e.key))
           stop();
       }
@@ -331,16 +321,14 @@ export default function Hero({
           }
         });
       if (!reduced)
-        gsap.utils
-          .toArray<HTMLElement>("[data-reveal]", document)
-          .forEach((node) =>
-            gsap.from(node, {
-              scrollTrigger: { trigger: node, start: "top 94%", once: true },
-              opacity: 0,
-              y: 35,
-              duration: 0.7,
-            }),
-          );
+        gsap.utils.toArray("[data-reveal]", document).forEach((node) =>
+          gsap.from(node, {
+            scrollTrigger: { trigger: node, start: "top 94%", once: true },
+            opacity: 0,
+            y: 35,
+            duration: 0.7,
+          }),
+        );
       return () => {
         disposed = true;
         timeline.current?.kill();
@@ -353,22 +341,38 @@ export default function Hero({
   );
   const parts = role.split(" ");
   return (
-    <section id="home" className="waiting" ref={root}>
-      <header className="chrome">
-        <a className="brand" href="#home" onClick={() => toggle(false)}>
+    <section
+      id="home"
+      className="waiting group relative h-svh overflow-clip bg-[radial-gradient(ellipse_at_50%_56%,#161819,transparent_65%)] [&.waiting>*]:invisible [&.waiting>*]:animate-[recover_10ms_2s_forwards] motion-reduce:[&.waiting>*]:[animation-delay:0s] compact:after:absolute compact:after:inset-x-0 compact:after:bottom-0 compact:after:h-[22%] compact:after:bg-linear-to-b compact:after:from-transparent compact:after:to-[#030404] compact:after:pointer-events-none"
+      ref={root}
+    >
+      <header className="chrome fixed top-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-[#ffffff18] bg-[#030404ee] px-[3.1vw] uppercase compact:h-[60px] compact:px-[5%] short:h-[46px]">
+        <a
+          className="text-[clamp(16px,1.4vw,24px)] font-[850] tracking-[-0.055em]"
+          href="#home"
+          onClick={() => toggle(false)}
+        >
           {name}
         </a>
         <button
-          className="menu"
+          className="hidden compact:block"
           aria-label="Toggle navigation"
           aria-expanded={open}
           onClick={() => toggle(!open)}
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav className={open ? "open" : ""}>
+        <nav
+          className={
+            "flex items-center gap-[2.3vw] text-[11px] font-[550] tracking-[0.09em] max-[901px]:gap-[1.5vw] max-[901px]:text-[10px] " +
+            (open
+              ? "compact:absolute compact:top-full compact:left-0 compact:grid compact:w-full compact:gap-0 compact:bg-[#080808] compact:px-[6%] compact:py-3 compact:text-[13px]"
+              : "compact:hidden")
+          }
+        >
           {links.map((l) => (
             <a
+              className="relative text-[#c6c6c6] hover:text-white aria-[current=location]:text-white aria-[current=location]:after:absolute aria-[current=location]:after:-bottom-[7px] aria-[current=location]:after:left-0 aria-[current=location]:after:h-px aria-[current=location]:after:w-full aria-[current=location]:after:bg-white compact:py-[14px] compact:aria-[current=location]:after:bottom-[6px] compact:aria-[current=location]:after:w-[22px]"
               key={l}
               href={"#" + l.toLowerCase()}
               aria-current={l === active ? "location" : undefined}
@@ -382,19 +386,28 @@ export default function Hero({
       <h1 className="sr-only">
         {name} — {role} portfolio
       </h1>
-      <div aria-hidden className="ball" />
-      <div aria-hidden className="pivot">
-        <div className="stem" />
+      <div
+        aria-hidden
+        className="ball absolute top-0 left-0 rounded-full bg-white opacity-0"
+      />
+      <div aria-hidden className="pivot absolute top-0 left-0">
+        <div className="stem absolute origin-bottom opacity-0 bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)]" />
       </div>
-      <div className="title" aria-hidden>
+      <div
+        className="title pointer-events-none absolute top-0 left-0 w-full leading-none font-black tracking-[-0.06em] group-[.waiting]:top-[45%] group-[.waiting]:-translate-y-1/2 group-[.waiting]:text-[12vw] group-[.waiting]:text-center group-[.fallback]:top-[45%] group-[.fallback]:text-[12vw] group-[.fallback]:text-center"
+        aria-hidden
+      >
         {[...word].map((c, i) => (
-          <span className="glyph metal" key={i}>
+          <span
+            className="glyph absolute top-0 left-0 block pr-[0.04em] tracking-normal group-[.waiting]:static group-[.waiting]:inline group-[.fallback]:static group-[.fallback]:inline bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)] bg-clip-text text-transparent"
+            key={i}
+          >
             {c}
           </span>
         ))}
       </div>
       <Image
-        className="portrait"
+        className="portrait pointer-events-none absolute bottom-0 left-1/2 h-[min(85.8svh,49vw)] w-auto max-w-[37vw] -translate-x-1/2 object-contain object-bottom compact:h-[60svh] compact:max-h-[114vw] compact:max-w-[90%] short:h-[80svh] [@media(min-width:761px)_and_(orientation:landscape)_and_(max-aspect-ratio:13/10)]:max-h-[70svh]"
         alt={src === "/me.png" ? "Illustrated silhouette" : name}
         src={src}
         onError={() => change("/me.png")}
@@ -402,18 +415,28 @@ export default function Hero({
         width={514}
         height={695}
       />
-      <div className="role">
+      <div className="role absolute top-[60.6%] -translate-y-1/2 compact:top-auto compact:bottom-[4svh] compact:z-[2] compact:translate-y-0 short:bottom-[3svh] short:top-auto short:translate-y-0 left-[15.7%] text-[min(1.74vw,3.1svh)] tracking-[-0.045em] compact:left-[5vw] compact:text-[clamp(16px,4.2vw,25px)] compact:leading-[1.13] short:left-[5%] [&_i]:font-[350] [&_i]:text-[#d7d8db] compact:[&_i]:block">
         <b>{parts.slice(0, -1).join(" ")}</b> <i>{parts.at(-1)}</i>
       </div>
-      <div className="actions">
-        <a className="circle" aria-label="About me" href="#about">
+      <div className="actions absolute top-[60.6%] -translate-y-1/2 compact:top-auto compact:bottom-[4svh] compact:z-[2] compact:translate-y-0 short:bottom-[3svh] short:top-auto short:translate-y-0 left-[69.8%] flex items-center gap-[9px] max-[901px]:left-[69%] compact:left-auto compact:right-[5vw] short:left-auto short:right-[5%] compact:[&_a]:min-h-[38px]">
+        <a
+          className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#aaaaac] min-h-[43px] text-sm tracking-[-0.02em] hover:bg-[#f2f1ec] hover:text-[#101010] w-[43px] flex-none [&_svg]:w-5 compact:w-[38px]"
+          aria-label="About me"
+          href="#about"
+        >
           <ArrowDownRight />
         </a>
-        <a className="pill" href="#contact">
+        <a
+          className="min-w-[112px] max-[901px]:min-w-[88px] max-[901px]:px-4 compact:min-w-auto inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#aaaaac] min-h-[43px] text-sm tracking-[-0.02em] hover:bg-[#f2f1ec] hover:text-[#101010] px-[25px]"
+          href="#contact"
+        >
           Contact
         </a>
       </div>
-      <button className="skip" onClick={() => timeline.current?.progress(1)}>
+      <button
+        className="skip absolute right-[4vw] bottom-[25px] invisible opacity-0 compact:z-[3] font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]"
+        onClick={() => timeline.current?.progress(1)}
+      >
         Skip intro ↘
       </button>
     </section>

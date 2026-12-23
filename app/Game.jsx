@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-const font: Record<string, number[]> = {
+const font = {
   H: [17, 17, 31, 17, 17],
   E: [31, 16, 30, 16, 31],
   L: [16, 16, 16, 16, 31],
@@ -10,15 +10,15 @@ const font: Record<string, number[]> = {
   D: [30, 17, 17, 17, 30],
 };
 export default function Game() {
-  const ref = useRef<HTMLCanvasElement>(null),
+  const ref = useRef(null),
     action = useRef((reset = false) => {
       void reset;
     });
   const [state, set] = useState("Play"),
     [lives, count] = useState(3);
   useEffect(() => {
-    const c = ref.current!,
-      ctx = c.getContext("2d")!;
+    const c = ref.current,
+      ctx = c.getContext("2d");
     let x = 450,
       y = 375,
       vx = 170,
@@ -29,7 +29,7 @@ export default function Game() {
       id = 0,
       last = 0,
       dir = 0;
-    let tiles: number[][] = [];
+    let tiles = [];
     function draw() {
       ctx.clearRect(0, 0, 900, 480);
       ctx.fillStyle = "#f8f8f6";
@@ -65,8 +65,8 @@ export default function Game() {
       cancelAnimationFrame(id);
       set(label);
     }
-    const clamp = (v: number) => Math.min(830, Math.max(70, v));
-    function frame(t: number) {
+    const clamp = (v) => Math.min(830, Math.max(70, v));
+    function frame(t) {
       const dt = Math.min((t - last) / 1000, 0.025);
       last = t;
       p = clamp(p + dir * dt * 510);
@@ -126,7 +126,7 @@ export default function Game() {
       id = requestAnimationFrame(frame);
       c.focus({ preventScroll: true });
     };
-    function key(e: KeyboardEvent) {
+    function key(e) {
       if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) {
         e.preventDefault();
         if (e.key === " " && !e.repeat) action.current();
@@ -136,7 +136,7 @@ export default function Game() {
     function up() {
       dir = 0;
     }
-    function pointer(e: PointerEvent) {
+    function pointer(e) {
       p = clamp(
         ((e.clientX - c.getBoundingClientRect().left) * 900) / c.clientWidth,
       );
@@ -168,15 +168,24 @@ export default function Game() {
     };
   }, []);
   return (
-    <section className="wrap game">
+    <section className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)] max-w-[900px]">
       <div className="flex justify-between">
-        <small aria-label={lives + " lives"}>
+        <small
+          className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]"
+          aria-label={lives + " lives"}
+        >
           {"● ".repeat(lives)}
           {"○ ".repeat(3 - lives)}
         </small>
-        <a href="#contact">Skip to contact ↓</a>
+        <a
+          className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]"
+          href="#contact"
+        >
+          Skip to contact ↓
+        </a>
       </div>
       <canvas
+        className="mx-auto my-[18px] w-full touch-pan-y"
         ref={ref}
         width="900"
         height="480"
@@ -184,7 +193,10 @@ export default function Game() {
         aria-label="Hello World brick breaker. Move with arrow keys or drag. Space pauses."
       />
       <div className="flex justify-center gap-4">
-        <button className="pill light" onClick={() => action.current()}>
+        <button
+          className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#aaaaac] min-h-[43px] text-sm tracking-[-0.02em] hover:bg-[#f2f1ec] hover:text-[#101010] px-[25px] bg-[#f2f1ec] text-[#101010] hover:bg-[#cec8bb]!"
+          onClick={() => action.current()}
+        >
           {state}
         </button>
         <button onClick={() => action.current(true)}>Restart</button>

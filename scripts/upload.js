@@ -1,7 +1,7 @@
-﻿import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js";
 import { readFile, stat } from "node:fs/promises";
 import sharp from "sharp";
-import { db } from "../lib/db";
+import { db } from "../lib/db.js";
 async function upload() {
   const [kind, slug, file, alt] = process.argv.slice(2);
   if (
@@ -34,11 +34,7 @@ async function upload() {
     .toBuffer({ resolveWithObject: true });
   if (result.data.length > 5242880) throw Error("Encoded image too large");
   const d = await db(),
-    collection = d.collection<{
-      gallery: { path: string; width: number; height: number; alt: string }[];
-      key?: string;
-      slug?: string;
-    }>(kind === "portrait" ? "profiles" : "projects"),
+    collection = d.collection(kind === "portrait" ? "profiles" : "projects"),
     filter = kind === "portrait" ? { key: "main" } : { slug };
   if (!(await collection.findOne(filter))) throw Error("Seed first");
   const bucket = createClient(url, key, {

@@ -6,8 +6,8 @@ import {
   projectSchema,
   profile,
   profileSchema,
-} from "../lib/content";
-import { POST } from "../app/api/contact/route";
+} from "../lib/content.js";
+import { POST } from "../app/api/contact/route.js";
 test("profile and four unpublished drafts", () => {
   profileSchema.parse(profile);
   assert.equal(projects.length, 4);
@@ -21,7 +21,7 @@ test("contact rejects invalid input and unavailable storage, persists valid inpu
     name: "Local Test",
     message: "Temporary integration test",
   };
-  const send = (fields: object) =>
+  const send = (fields) =>
     POST(
       new Request("http://localhost/api/contact", {
         method: "POST",
@@ -48,6 +48,6 @@ test("contact rejects invalid input and unavailable storage, persists valid inpu
   } finally {
     await d.dropDatabase();
     await client.close();
-    await (await import("../lib/db")).closeDB();
+    await (await import("../lib/db.js")).closeDB();
   }
 });
