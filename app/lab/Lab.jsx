@@ -88,7 +88,7 @@ function Source({ text }) {
     </div>
   );
 }
-export default function Lab({ sources, children }) {
+export default function Lab({ sources }) {
   const [index, select] = useState(0),
     [code, show] = useState(false),
     [version, reset] = useState(0);

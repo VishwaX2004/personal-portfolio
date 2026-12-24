@@ -52,7 +52,7 @@ export default async function Home() {
         </div>
         <Work list={list} />
       </section>
-      <Playground></Playground>
+      <Playground />
       <Game />
       <Footer profile={p} online={online} />
     </main>

@@ -9,6 +9,6 @@ const sources = [
   readFileSync(process.cwd() + "/app/lab/Product.jsx", "utf8"),
   readFileSync(process.cwd() + "/app/lab/Spotlight.jsx", "utf8"),
 ];
-export default function Playground({ children }) {
-  return <Lab sources={sources}>{children}</Lab>;
+export default function Playground() {
+  return <Lab sources={sources} />;
 }

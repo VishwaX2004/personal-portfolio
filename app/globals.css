@@ -11,8 +11,3 @@
     visibility: visible;
   }
 }
-@keyframes slide {
-  from {
-    transform: translateX(50%);
-  }
-}

@@ -8,15 +8,17 @@ import {
   profileSchema,
 } from "../lib/content.js";
 import { POST } from "../app/api/contact/route.js";
-test("profile, three published projects and three drafts", () => {
+test("profile, four published projects and three drafts", () => {
   profileSchema.parse(profile);
-  assert.equal(projects.length, 6);
+  assert.equal(projects.length, 7);
   assert.equal(projects[2].cover.path, "projects/smart-pos/c.png");
   assert.equal(projects[2].gallery.length, 5);
   assert.equal(projects[1].cover.path, "projects/kyro-fragrance/k1.jpeg");
   assert.equal(projects[1].gallery.length, 8);
+  assert.equal(projects[3].cover.path, "projects/crystal-beauty-clear/p1.jpg");
+  assert.equal(projects[3].gallery.length, 5);
   projects.forEach((p) =>
-    assert.equal(projectSchema.parse(p).published, ["metal-garage", "kyro-fragrance", "smart-pos"].includes(p.slug)),
+    assert.equal(projectSchema.parse(p).published, ["metal-garage", "kyro-fragrance", "smart-pos", "crystal-beauty-clear"].includes(p.slug)),
   );
 });
 test("contact rejects invalid input and unavailable storage, persists valid input and throttles", async () => {

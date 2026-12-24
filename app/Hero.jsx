@@ -11,7 +11,7 @@ const word = "PORTFOLIO";
 export default function Hero({ name, short, role, portrait }) {
   const root = useRef(null),
     timeline = useRef(null);
-  const [src, change] = useState(portrait && portrait !== "/portrait.svg" ? portrait : "/me.png");
+  const [src, change] = useState(portrait || "/me.png");
   useGSAP(
     () => {
       const el = root.current,
