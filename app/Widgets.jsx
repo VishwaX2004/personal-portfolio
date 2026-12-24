@@ -74,7 +74,7 @@ export function Contact({ online }) {
           show(true);
         }}
       >
-        Send a message ↗
+        Send a message
       </button>
       {open && (
         <Modal title="Send a message" close={() => show(false)}>
