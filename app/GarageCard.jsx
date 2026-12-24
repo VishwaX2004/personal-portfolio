@@ -15,9 +15,9 @@ export default function GarageCard({ project, detail }) {
       "--accent": pos ? "#a9c3ff" : kyro ? "#f3ddc8" : "#ffae42",
       "--matte": beauty ? "#f6f2e9" : pos ? "#0b122b" : kyro ? "#e2dad6" : "#080808",
     }} className="my-8 overflow-hidden rounded-[26px] border border-white/15 bg-[#101010]">
-      <div className="grid items-center lg:grid-cols-[1.45fr_1fr]">
+      <div className="grid items-center min-[850px]:grid-cols-[1.45fr_1fr] min-[850px]:max-lg:grid-cols-[1.15fr_1fr]">
         <StoreTour screens={screens} name={project.title + " " + project.accent} slug={project.slug} />
-        <div className="p-5 sm:p-8 xl:p-11">
+        <div className="min-w-0 p-5 max-[360px]:p-4 sm:p-8 min-[850px]:max-lg:p-5 xl:p-11">
           <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
             <span aria-hidden className="h-3 w-7 -skew-x-[22deg] bg-[repeating-linear-gradient(90deg,currentColor_0_5px,transparent_5px_9px)]" />
             {pos ? "Retail management" : "E-commerce"}
@@ -29,7 +29,7 @@ export default function GarageCard({ project, detail }) {
           <ul className="mt-5 flex flex-wrap gap-2">
             {project.stack.map(name => <li key={name} className="rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-200">{name}</li>)}
           </ul>
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 max-sm:gap-x-3 gap-y-2 text-sm font-semibold">
             {!detail && <Link href={"/projects/" + project.slug} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-black hover:bg-[var(--accent)]">View project <ArrowRight size={16} /></Link>}
             {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 hover:text-[var(--accent)]">Visit store <ArrowUpRight size={17} /></a>}
             {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 hover:text-[var(--accent)]">{project.backend ? "Frontend" : "GitHub"} <ArrowUpRight size={17} /></a>}
@@ -37,7 +37,7 @@ export default function GarageCard({ project, detail }) {
           </div>
         </div>
       </div>
-      {detail && <div className="grid gap-8 border-t border-white/15 p-6 sm:p-10 md:grid-cols-2">
+      {detail && <div className="grid gap-8 border-t border-white/15 p-6 max-sm:p-4 sm:p-10 md:grid-cols-2">
         <div>
           <h2 className="mb-4 text-3xl font-bold tracking-tight">{beauty ? "From the catalog to order tracking" : pos ? "From checkout to stock levels" : kyro ? "Choosing a fragrance online" : "Building for collectors"}</h2>
           <p className="leading-7 text-zinc-300">{project.study}</p>

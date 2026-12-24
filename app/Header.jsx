@@ -53,7 +53,7 @@ export default function Header({ name, projects = false }) {
   }, [projects]);
 
   return (
-    <header className="chrome fixed top-0 z-50 flex h-[var(--header-height)] w-full items-center justify-between border-b border-[#ffffff18] bg-[#030404] px-[3.1vw] uppercase transition-all duration-300 hover:border-[#ffffff2a] hover:bg-[#1a1a1c] compact:px-[5%]">
+    <header className="chrome fixed top-0 z-50 flex h-[var(--header-height)] w-full items-center justify-between border-b border-[#ffffff18] bg-[#030404] px-[3.1vw] uppercase transition-colors duration-300 hover:border-[#ffffff2a] hover:bg-[#1a1a1c] compact:px-[5%]">
       <a
         className="text-[clamp(16px,1.4vw,24px)] font-[850] tracking-[-0.055em] transition-colors duration-300 hover:text-[#f2f1ec]"
         href={destination("Home")}
@@ -62,7 +62,7 @@ export default function Header({ name, projects = false }) {
         {name}
       </a>
       <button
-        className="hidden compact:block transition-colors duration-300 hover:text-[#f2f1ec]"
+        className="hidden size-11 -mr-2 compact:grid compact:place-items-center transition-colors duration-300 hover:text-[#f2f1ec]"
         aria-label="Toggle navigation"
         aria-expanded={open}
         onClick={() => toggle(!open)}

@@ -23,11 +23,11 @@ export default async function Home() {
       <Services rows={p.services} />
       <section
         id="project"
-        className="mx-auto w-[min(87%,1360px)] py-[clamp(10px,5vw,5px)]"
+        className="mx-auto w-[min(87%,1360px)] max-lg:w-[92%] py-2.5"
       >
-        <div className="grid items-center gap-[6vw] compact:grid-cols-1 compact:gap-[34px] grid-cols-2">
+        <div className="grid items-center gap-[min(6vw,94px)] max-[620px]:grid-cols-1 max-[620px]:gap-2 grid-cols-2">
           <h2
-            className="my-[22px] pb-[0.08em] text-[clamp(54px,8.1vw,138px)] font-[850] leading-[0.95] tracking-[-0.08em] compact:text-[13vw]"
+            className="my-[22px] pb-[0.08em] text-[clamp(54px,8.1vw,126px)] font-[850] leading-[0.95] tracking-[-0.08em] max-[620px]:text-[13vw] min-[620px]:max-md:text-[8vw] max-md:my-2"
             data-reveal
           >
             <span className="bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)] bg-clip-text text-transparent">

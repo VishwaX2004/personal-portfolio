@@ -26,7 +26,7 @@ export default function StoreTour({ screens, name, slug }) {
   };
   const controls = (
     <div className="flex items-center gap-2 text-sm">
-      <span aria-live="polite" className="mr-auto font-medium">
+      <span aria-live="polite" className="mr-auto min-w-0 [overflow-wrap:anywhere] font-medium max-sm:text-xs">
         <span className="mr-2 font-mono text-xs text-[var(--accent)]">{index + 1}/{screens.length}</span>
         {labels[index] || "Preview"}
       </span>
@@ -35,19 +35,19 @@ export default function StoreTour({ screens, name, slug }) {
     </div>
   );
   return (
-    <div onKeyDown={keys} className="flex min-w-0 flex-col justify-center gap-4 self-stretch relative isolate overflow-hidden bg-zinc-900 p-3 sm:p-7">
+    <div onKeyDown={keys} className="flex min-w-0 flex-col justify-center gap-4 self-stretch relative isolate overflow-hidden bg-zinc-900 p-3 sm:p-7 min-[850px]:max-lg:p-4">
       <div aria-hidden="true" className="pointer-events-none absolute -inset-12 -z-20 blur-2xl saturate-150">
-        <Image src={screens[0].src} alt="" fill sizes="(min-width:1024px) 50vw, 90vw" className="object-cover" />
+        <Image src={screens[0].src} alt="" fill sizes="(min-width:850px) 50vw, 90vw" className="object-cover" />
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-black/5 via-black/15 to-black/90" />
       <button aria-label="Enlarge screenshot" onClick={() => { setExpanded(true); dialog.current.showModal(); }} className="group relative aspect-[1.82] w-full overflow-hidden rounded-xl border border-white/20 bg-[var(--matte)] shadow-2xl">
-        <Image src={screen.src} alt={screen.alt} fill sizes="(min-width:1024px) 50vw, 90vw" className="object-contain" />
+        <Image src={screen.src} alt={screen.alt} fill sizes="(min-width:850px) 50vw, 90vw" className="object-contain" />
         <span className="absolute right-2 bottom-2 rounded-full border border-white/20 bg-black/80 p-2 group-hover:text-[var(--accent)]"><Maximize2 size={16} /></span>
       </button>
       {controls}
       <dialog ref={dialog} onClose={() => setExpanded(false)} aria-label={name + " screenshots"} className="fixed inset-0 m-auto w-[96vw] max-w-none bg-transparent text-white backdrop:bg-black/95">
         <div className="flex justify-end pb-2"><button aria-label="Close gallery" className={control} onClick={() => dialog.current.close()}><X size={20} /></button></div>
-        {expanded && <Image src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} sizes="96vw" className="mx-auto max-h-[calc(95dvh-112px)] w-full object-contain" />}
+        {expanded && <Image src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} sizes="96vw" className="mx-auto max-h-[max(90px,calc(95dvh_-_112px))] w-full object-contain" />}
         <div className="mx-auto mt-2 max-w-xl">{controls}</div>
       </dialog>
     </div>

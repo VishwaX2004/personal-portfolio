@@ -114,7 +114,7 @@ export function Contact({ online }) {
               <label>
                 Name
                 <input
-                  className="mt-[6px] mb-[18px] block w-full rounded-lg border border-[#555] bg-[#090909] p-3"
+                  className="mt-[6px] mb-[18px] block w-full rounded-lg border border-[#555] bg-[#090909] p-3 max-md:text-base"
                   required
                   minLength={2}
                   maxLength={80}
@@ -124,7 +124,7 @@ export function Contact({ online }) {
               <label>
                 Email
                 <input
-                  className="mt-[6px] mb-[18px] block w-full rounded-lg border border-[#555] bg-[#090909] p-3"
+                  className="mt-[6px] mb-[18px] block w-full rounded-lg border border-[#555] bg-[#090909] p-3 max-md:text-base"
                   required
                   type="email"
                   name="email"
@@ -135,7 +135,7 @@ export function Contact({ online }) {
               <label>
                 Message
                 <textarea
-                  className="mt-[6px] mb-[18px] block w-full rounded-lg border border-[#555] bg-[#090909] p-3"
+                  className="mt-[6px] mb-[18px] block w-full rounded-lg border border-[#555] bg-[#090909] p-3 max-md:text-base"
                   required
                   name="message"
                   minLength={10}

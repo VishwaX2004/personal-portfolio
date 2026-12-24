@@ -362,16 +362,16 @@ export default function Hero({ name, short, role, portrait }) {
           height={1254}
         />
       </div>
-      <div className="contents [@media(max-width:1024px),(orientation:portrait),(max-height:500px)]:flex absolute inset-x-0 bottom-0 z-[2] items-center justify-between gap-14 bg-linear-to-t from-black/90 via-black/55 to-transparent px-[6%] pt-[8svh] pb-[max(4svh,env(safe-area-inset-bottom))] max-[480px]:flex-col max-[480px]:justify-center short:pb-3 short:pt-6">
-        <div className="role text-[clamp(17px,2.6vw,23px)] leading-tight tracking-[-0.04em] max-[480px]:text-xl [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:absolute top-[60.6%] left-[15.7%] [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:-translate-y-1/2 [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:text-[min(1.74vw,3.1svh)]">
+      <div className="contents [@media(max-width:1024px),(orientation:portrait),(max-height:500px)]:flex absolute inset-x-0 top-[60.6%] -translate-y-1/2 z-[2] items-center justify-between gap-2 px-[5%] max-[400px]:px-[3%]">
+        <div className="role text-[clamp(17px,2.6vw,23px)] leading-tight tracking-[-0.04em] max-[540px]:text-[clamp(14px,3.9vw,17px)] max-[400px]:[&_i]:block compact:drop-shadow-[0_1px_3px_black] [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:absolute top-[60.6%] left-[15.7%] [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:-translate-y-1/2 [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:text-[min(1.74vw,3.1svh)]">
           <b>{parts.slice(0, -1).join(" ")}</b>{" "}
           <i className="font-[350] text-[#d7d8db]">{parts.at(-1)}</i>
         </div>
-        <div className="actions flex items-center gap-2.5 [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:absolute top-[60.6%] left-[69.8%] [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:-translate-y-1/2 [&_a]:inline-flex [&_a]:h-11 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-full [&_a]:border [&_a]:border-[#aaaaac] [&_a]:text-sm [&_a]:tracking-[-0.02em] [&_a:hover]:bg-[#f2f1ec] [&_a:hover]:text-[#101010]">
+        <div className="actions flex items-center gap-2.5 compact:gap-1.5 compact:[&_a]:bg-black/55 [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:absolute top-[60.6%] left-[69.8%] [@media(min-width:1025px)_and_(orientation:landscape)_and_(min-height:501px)]:-translate-y-1/2 [&_a]:inline-flex [&_a]:h-11 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-full [&_a]:border [&_a]:border-[#aaaaac] [&_a]:text-sm [&_a]:tracking-[-0.02em] [&_a:hover]:bg-[#f2f1ec] [&_a:hover]:text-[#101010]">
           <a className="w-11" aria-label="About me" href="#about">
             <ArrowDownRight size={20} />
           </a>
-          <a className="min-w-28 px-5 max-[480px]:min-w-36" href="#contact">
+          <a className="min-w-28 px-5 max-[540px]:min-w-0 max-[540px]:px-3" href="#contact">
             Contact
           </a>
         </div>

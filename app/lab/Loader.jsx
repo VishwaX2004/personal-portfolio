@@ -19,7 +19,7 @@ export default function Loader() {
           />
         ))}
       </div>
-      <div className="flex items-center gap-2 motion-reduce:hidden">
+      <div className="flex items-center justify-center gap-2 max-[330px]:gap-1 motion-reduce:hidden">
         {[0.5, 1, 2].map((n) => (
           <button
             key={n}
@@ -31,7 +31,7 @@ export default function Loader() {
           </button>
         ))}
         <button
-          className="h-11 w-20 rounded-full border border-white/30 text-sm"
+          className="h-11 w-20 max-[330px]:w-16 rounded-full border border-white/30 text-sm"
           onClick={() => pause(!paused)}
         >
           {paused ? "Play" : "Pause"}

@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@custom-variant compact { @media (max-width: 760px), (orientation: portrait) { @slot; } }
+@custom-variant compact { @media (width < 768px) { @slot; } }
 @custom-variant short (@media (max-height: 500px) and (orientation: landscape));
 @keyframes roll {
   to {

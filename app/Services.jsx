@@ -10,7 +10,7 @@ function Illustration({ index }) {
       strokeWidth="1.5"
       strokeLinejoin="round"
       strokeLinecap="round"
-      className="w-full max-w-[min(10vw,19svh,160px)] max-md:max-w-11 max-md:max-h-[5svh] max-md:col-start-2 max-md:row-start-1 justify-self-end motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1"
+      className="w-full max-w-[min(10vw,19svh,160px)] max-md:max-w-11 max-md:max-h-[5svh] max-md:col-start-2 max-md:row-start-1 max-md:row-span-2 justify-self-end motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1"
     >
       {index === 0 &&
         [48, 24, 0].map((y) => (
@@ -91,26 +91,26 @@ export default function Services({ rows }) {
     <section
       id="service"
       aria-labelledby="services-heading"
-      className="mx-auto flex min-h-[calc(100svh_-_var(--header-height))] w-[min(87%,1240px)] flex-col justify-center py-[clamp(12px,2.6svh,36px)] max-md:w-[92%] max-md:[@media(max-height:700px)]:py-2 max-md:[@media(max-height:700px)]:[&>div:first-child]:hidden"
+      className="mx-auto flex min-h-[calc(100svh_-_var(--header-height))] w-[min(87%,1240px)] flex-col justify-center py-[clamp(12px,2.6svh,36px)] max-md:w-[92%] max-md:[@media(max-height:700px)]:py-2"
     >
       <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
         Services <span className="h-px flex-1 bg-white/15" /> 02
       </div>
       <h2
         id="services-heading"
-        className="my-[clamp(12px,2.3svh,36px)] max-md:[@media(max-height:700px)]:mt-0 max-md:[@media(max-height:700px)]:mb-2 text-[clamp(36px,min(5.5vw,9svh),80px)] font-[720] leading-none tracking-[-0.065em]"
+        className="my-[clamp(12px,2.3svh,36px)] max-md:[@media(max-height:700px)]:mt-3 max-md:[@media(max-height:700px)]:mb-2 text-[clamp(36px,min(5.5vw,9svh),80px)] font-[720] leading-none tracking-[-0.065em]"
       >
         What I build
       </h2>
-      <div className="grid grow auto-rows-fr gap-[clamp(8px,1.5svh,16px)] md:grid-cols-2 md:gap-[clamp(12px,2.5svh,28px)]">
+      <div className="grid grow auto-rows-fr gap-[clamp(8px,1.5svh,16px)] min-[600px]:grid-cols-2 md:gap-[clamp(12px,2.5svh,28px)]">
         {profile.services.map(([name, fallback], i) => (
           <article
             key={name}
             data-reveal
-            className="group my-[5px] grid grid-cols-[minmax(0,1fr)_44px] md:grid-cols-[minmax(0,1fr)_min(24%,19svh)] items-center content-center gap-x-3 gap-y-[clamp(5px,1svh,12px)] rounded-2xl md:rounded-[22px] border border-white/15 bg-[var(--surface)] px-4 py-[clamp(3px,calc(6svh-40px),19px)] max-md:[@media(max-height:700px)]:grid-cols-[minmax(0,1fr)_24px] max-md:[@media(max-height:700px)]:px-3 text-white [--surface:#101010] md:px-[clamp(16px,2vw,36px)] md:py-[clamp(11px,calc(7svh-31px),45px)] hover:border-white/40"
+            className="group my-[5px] grid grid-cols-[minmax(0,1fr)_44px] md:grid-cols-[minmax(0,1fr)_min(24%,19svh)] items-center content-center gap-x-3 gap-y-[clamp(5px,1svh,12px)] rounded-2xl md:rounded-[22px] border border-white/15 bg-[var(--surface)] px-4 py-[clamp(3px,calc(6svh-40px),19px)] max-md:[@media(max-height:700px)]:grid-cols-[minmax(0,1fr)_24px] max-md:[@media(max-height:700px)]:px-3 max-md:py-3 text-white [--surface:#101010] md:px-[clamp(16px,2vw,36px)] md:py-[clamp(11px,calc(7svh-31px),45px)] hover:border-white/40"
           >
             <div className="max-md:contents">
-              <span className="font-mono block text-xs tracking-widest opacity-65 max-md:hidden">
+              <span className="font-mono block text-xs tracking-widest opacity-65 max-md:text-[10px] max-md:col-start-1 max-md:row-start-1">
                 0{i + 1} /
               </span>
               <h3 className="text-[clamp(18px,4.9vw,22px)] max-md:[@media(max-height:700px)]:text-[17px] md:mt-[clamp(12px,2.6svh,32px)] md:text-[clamp(20px,min(2.2vw,4.5svh),36px)] font-[650] leading-[1.16] tracking-[-0.05em] text-balance">

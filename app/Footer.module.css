@@ -129,60 +129,6 @@
     transform: translate(3px, -3px);
   }
 }
-@media (max-width: 760px) and (min-height: 501px), (max-width: 500px) {
-  .inner {
-    width: 90%;
-  }
-  .meta {
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    gap: 8px;
-    padding-block: 1.7svh;
-  }
-  .meta a {
-    gap: 3px;
-  }
-  .hero h2 {
-    font-size: min(17vw, 11svh);
-  }
-  .art {
-    width: min(33%, 17svh);
-    right: 0;
-    bottom: 5%;
-  }
-  .hero {
-    justify-content: space-evenly;
-    padding-block: 1.5svh;
-  }
-  .actions {
-    margin-top: 3svh;
-    max-width: 65%;
-  }
-  .actions > button {
-    font-size: 14px;
-    padding-inline: 1.25em;
-  }
-  .rail {
-    flex-direction: column;
-    align-items: stretch;
-    padding-block: 2svh;
-  }
-  .rail nav {
-    justify-content: space-between;
-  }
-  .rail a {
-    font-size: 17px;
-  }
-}
-@media (max-width: 370px) {
-  .meta {
-    font-size: 9px;
-    letter-spacing: 0;
-  }
-  .rail p {
-    font-size: 11px;
-  }
-}
 @media (max-height: 500px) {
   .inner {
     width: 92%;
@@ -218,10 +164,139 @@
   }
 }
 
-@media (max-width: 760px), (max-height: 500px) {
-  .actions a { font-size: clamp(10px, 2.8vw, 13px); }
+@media (max-height: 500px) {
+  .actions a { font-size: clamp(12px, 3.4vw, 14px); }
   .actions { row-gap: 5px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .hero h2 { font-size: min(9vw, 10svh); }
+}
+
+@media (max-width: 767px) {
+  .inner {
+    width: 90%;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .meta {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: clamp(10px, 2.7vw, 12px);
+    letter-spacing: .025em;
+    padding-block: clamp(10px, 2svh, 20px);
+  }
+  .meta span, .meta a {
+    gap: 4px;
+  }
+  .meta a {
+    min-height: 44px;
+    justify-content: center;
+    min-width: 44px;
+  }
+  footer.meta {
+    padding-block: 5px;
+    justify-content: space-between;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 29%;
+    align-content: center;
+    align-items: center;
+    padding-block: clamp(12px, 3svh, 32px);
+    row-gap: clamp(18px, 4svh, 38px);
+  }
+  .hero h2 {
+    font-size: clamp(38px, 14vw, 92px);
+  }
+  .art {
+    position: static;
+    grid-area: 1 / 2;
+    width: 100%;
+  }
+  .actions {
+    grid-column: 1 / -1;
+    margin: 0;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .actions > button, .actions form button {
+    min-height: 50px;
+    font-size: 16px;
+    width: 100%;
+  }
+  .actions a {
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(13px, 3.7vw, 16px);
+    color: #dedee3;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: #73737a;
+  }
+  .rail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(10px, 2svh, 16px);
+    padding-block: clamp(14px, 3svh, 26px);
+  }
+  .rail h3 {
+    font-size: 21px;
+  }
+  .rail p {
+    font-size: 13px;
+  }
+  .rail nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+  }
+  .rail a {
+    justify-content: space-between;
+    min-height: 48px;
+    padding-inline: 14px;
+    border: 1px solid #ffffff38;
+    border-radius: 14px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .rail a:active {
+    background: #ffffff18;
+  }
+  .actions dialog {
+    padding: 18px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .actions dialog > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -6px -6px 0 0;
+  }
+  .actions h4 {
+    font-size: clamp(21px, 6vw, 28px);
+    margin-bottom: 18px;
+  }
+  .actions :is(input, textarea) {
+    margin-bottom: 12px;
+  }
+  .actions textarea {
+    height: clamp(84px, 18dvh, 144px);
+  }
+}
+@media (max-width: 370px) {
+  footer.meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 8px;
+    row-gap: 0;
+  }
+  footer.meta span {
+    grid-column: 1 / -1;
+    margin: auto;
+  }
 }

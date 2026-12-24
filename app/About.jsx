@@ -13,9 +13,9 @@ export default function About({ profile }) {
     <section
       id="about"
       aria-labelledby="about-name"
-      className="mx-auto flex min-h-[calc(100svh_-_72px)] w-[min(87%,1240px)] flex-col justify-evenly py-[clamp(12px,2.6svh,36px)] compact:-scroll-mt-3 compact:min-h-[calc(100svh_-_60px)] short:-scroll-mt-[26px] short:min-h-[calc(100svh_-_46px)] max-md:w-[92%] max-md:py-[1.5svh] [@media(max-height:620px)]:py-1 short:w-[94%]"
+      className="mx-auto flex min-h-[calc(100svh_-_var(--header-height))] w-[min(87%,1240px)] flex-col justify-evenly py-[clamp(12px,2.6svh,36px)] max-md:w-[92%] max-md:py-[1.5svh] [@media(max-height:620px)]:py-1 short:w-[94%]"
     >
-      <div className="flex items-center gap-5 max-md:[@media(max-height:710px)]:hidden short:hidden">
+      <div className="flex items-center gap-5">
         <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
           About me
         </span>
@@ -24,14 +24,14 @@ export default function About({ profile }) {
           01
         </span>
       </div>
-      <div className="mt-[clamp(14px,calc(10svh-50px),48px)] grid grid-cols-[0.92fr_1.08fr] items-center gap-[6vw] max-md:mt-[2svh] max-md:grid-cols-1 max-md:gap-[clamp(12px,calc(12svh-64px),44px)] max-md:[@media(max-height:710px)]:mt-0 short:mt-0 short:grid-cols-[0.8fr_1.2fr] short:gap-[3vw]">
+      <div className="mt-[clamp(14px,calc(10svh-50px),48px)] grid grid-cols-[0.92fr_1.08fr] items-center gap-[6vw] max-md:mt-[2svh] max-md:grid-cols-1 max-md:gap-[clamp(12px,calc(12svh-64px),44px)] max-md:[@media(max-height:710px)]:mt-3 short:mt-3 min-[620px]:short:grid-cols-[0.85fr_1.15fr] short:gap-[3vw]">
         <div className="w-full" data-reveal>
           <h2
             id="about-name"
-            className="text-[clamp(38px,5.65vw,82px)] leading-[1.08] font-[720] tracking-[-0.065em] max-md:text-[clamp(30px,min(9vw,5svh),54px)] max-md:[@media(max-height:760px)]:text-[7.5vw] short:text-[4.8vw]!"
+            className="text-[clamp(38px,5.65vw,82px)] leading-[1.08] font-[720] tracking-[-0.065em] max-md:text-[clamp(30px,min(9vw,5svh),54px)] max-md:[@media(max-height:760px)]:text-[7.5vw] short:text-[clamp(28px,4.8vw,44px)]!"
           >
             {first}{" "}
-            <span className="block max-md:[@media(max-height:760px)]:inline short:block! bg-[linear-gradient(#f6f7fa_12%,#959ba5_95%)] bg-clip-text pb-[0.09em] text-transparent">
+            <span className="block max-md:inline min-[620px]:short:block! bg-[linear-gradient(#f6f7fa_12%,#959ba5_95%)] bg-clip-text pb-[0.09em] text-transparent">
               {last.join(" ")}
             </span>
           </h2>

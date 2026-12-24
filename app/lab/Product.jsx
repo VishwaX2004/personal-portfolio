@@ -6,11 +6,11 @@ export default function Product() {
     [qty, set] = useState(0);
   return (
     <div className="w-[min(88%,272px)] rounded-3xl border border-white/20 bg-zinc-950 p-3 text-white shadow-xl">
-      <div className="relative grid h-32 place-items-center rounded-2xl bg-linear-to-br from-white to-zinc-400 text-black">
+      <div className="relative grid h-32 max-md:h-[clamp(80px,12svh,128px)] place-items-center rounded-2xl bg-linear-to-br from-white to-zinc-400 text-black">
         <Headphones
           size={94}
           strokeWidth={2.5}
-          className="-rotate-12 drop-shadow-xl"
+          className="-rotate-12 drop-shadow-xl max-md:size-[min(10svh,94px)]"
         />
         <button
           aria-label="Save headphones"
@@ -21,7 +21,7 @@ export default function Product() {
           <Heart size={20} fill={saved ? "currentColor" : "none"} />
         </button>
       </div>
-      <p className="flex justify-between px-1 py-4 font-semibold">
+      <p className="flex justify-between px-1 py-4 max-md:py-2 font-semibold">
         Studio 01 <span>$120</span>
       </p>
       {qty ? (

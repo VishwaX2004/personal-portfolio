@@ -17,7 +17,7 @@ export default function Tilt() {
     <button
       aria-label="Flip studio pass"
       aria-pressed={back}
-      className="w-[min(78%,330px)] perspective-[850px]"
+      className="w-[min(78%,330px)] max-sm:w-[min(92%,330px)] max-[350px]:[&_span]:text-[11px] perspective-[850px]"
       onClick={() => flip(!back)}
       onPointerMove={tilt}
       onPointerLeave={(e) => e.currentTarget.removeAttribute("style")}

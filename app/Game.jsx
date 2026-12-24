@@ -168,7 +168,7 @@ export default function Game() {
     };
   }, []);
   return (
-    <section className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)] max-w-[900px]">
+    <section className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)] max-md:w-[92%] max-md:py-6 short:py-2 max-w-[900px]">
       <div className="flex justify-between">
         <small
           className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]"
@@ -185,7 +185,7 @@ export default function Game() {
         </a>
       </div>
       <canvas
-        className="mx-auto my-[18px] w-full touch-pan-y"
+        className="mx-auto my-[18px] w-full short:max-w-[max(220px,calc((100svh_-_160px)*1.875))] touch-pan-y"
         ref={ref}
         width="900"
         height="480"

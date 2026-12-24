@@ -20,7 +20,7 @@ export default function Spotlight() {
             point[0] === 50 ? [75, 50] : point[0] === 75 ? [25, 50] : [50, 50],
           );
       }}
-      className="relative h-72 w-full touch-pan-y overflow-hidden cursor-crosshair! text-[clamp(46px,9vw,112px)] font-black tracking-[-.085em] text-white/15"
+      className="relative h-72 max-md:h-[clamp(160px,30svh,288px)] w-full touch-pan-y overflow-hidden cursor-crosshair! text-[clamp(46px,9vw,112px)] font-black tracking-[-.085em] text-white/15"
     >
       EXPLORE
       <span
