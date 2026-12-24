@@ -24,7 +24,7 @@ export default async function Home() {
       <Services rows={p.services} />
       <section
         id="project"
-        className="mx-auto w-[min(87%,1360px)] py-[clamp(10px,5vw,5px)]"
+        className="mx-auto w-[min(87%,1360px)] py-[clamp(10px,5vw,5px)] mb-[clamp(80px,12vh,160px)]"
       >
         <div className="grid items-center gap-[6vw] compact:grid-cols-1 compact:gap-[34px] grid-cols-2">
           <h2

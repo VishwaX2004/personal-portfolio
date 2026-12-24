@@ -97,7 +97,7 @@ export default function Lab({ sources, children }) {
   return (
     <section
       id="components"
-      className="mx-auto w-[min(87%,1360px)] py-[clamp(32px,6svh,84px)]"
+      className="sticky top-0 z-40 min-h-screen bg-[#030404] mx-auto w-[min(87%,1360px)] py-[clamp(32px,6svh,84px)]"
     >
       <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[.16em] text-zinc-400">
         Components
