@@ -91,7 +91,7 @@ export default function Services({ rows }) {
     <section
       id="service"
       aria-labelledby="services-heading"
-      className="mx-auto flex min-h-[calc(100svh_-_72px)] w-[min(87%,1240px)] flex-col justify-center py-[clamp(12px,2.6svh,36px)] compact:-scroll-mt-3 compact:min-h-[calc(100svh_-_60px)] short:-scroll-mt-[26px] short:min-h-[calc(100svh_-_46px)] max-md:w-[92%] max-md:[@media(max-height:700px)]:py-2 max-md:[@media(max-height:700px)]:[&>div:first-child]:hidden"
+      className="mx-auto flex min-h-[calc(100svh_-_var(--header-height))] w-[min(87%,1240px)] flex-col justify-center py-[clamp(12px,2.6svh,36px)] max-md:w-[92%] max-md:[@media(max-height:700px)]:py-2 max-md:[@media(max-height:700px)]:[&>div:first-child]:hidden"
     >
       <div className="flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
         Services <span className="h-px flex-1 bg-white/15" /> 02

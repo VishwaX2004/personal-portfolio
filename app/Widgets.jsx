@@ -213,15 +213,15 @@ export function Gallery({ names }) {
   const move = (d) => set((v) => (v + d + 6) % 6);
   return (
     <section
-      id="components"
-      className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)] grid items-center grid-cols-[35%_59%] gap-[6%] compact:grid-cols-1 compact:gap-[34px]"
+      aria-label="Storefront controls"
+      className="w-full py-8 grid items-center grid-cols-[35%_59%] gap-[6%] compact:grid-cols-1 compact:gap-[34px]"
     >
       <div>
         <small className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
-          Component library
+          More examples
         </small>
-        <h2 className="my-[22px] pb-[0.08em] text-[clamp(54px,8.1vw,138px)] font-[850] leading-[0.95] tracking-[-0.08em] compact:text-[13vw] bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)] bg-clip-text text-transparent">
-          UI Lab
+        <h2 className="my-[22px] pb-[0.08em] text-[clamp(34px,4vw,68px)] font-[850] leading-[0.95] tracking-[-0.08em] compact:text-[13vw] bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)] bg-clip-text text-transparent">
+          Storefront
         </h2>
         <p className="mt-[18px] mb-7 max-w-[40ch] text-[clamp(16px,1.3vw,22px)] leading-[1.6] text-[#b7b7bc]">
           Try the controls behind a storefront, from picking a size to tracking

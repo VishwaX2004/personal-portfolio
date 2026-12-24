@@ -1,43 +1,17 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDownRight, Menu, X } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-const links = ["Home", "About", "Service", "Project", "Components", "Contact"];
+import Header from "./Header.jsx";
 const word = "PORTFOLIO";
 export default function Hero({ name, short, role, portrait }) {
   const root = useRef(null),
     timeline = useRef(null);
-  const [open, toggle] = useState(false),
-    [active, set] = useState("Home"),
-    [src, change] = useState(portrait && portrait !== "/portrait.svg" ? portrait : "/me.png");
-  useEffect(() => {
-    function track() {
-      set(
-        links
-          .filter(
-            (s) =>
-              (document.getElementById(s.toLowerCase())?.getBoundingClientRect()
-                .top ?? Infinity) <
-              innerHeight * 0.45,
-          )
-          .pop() || "Home",
-      );
-    }
-    function key(e) {
-      if (e.key === "Escape") toggle(false);
-    }
-    track();
-    window.addEventListener("scroll", track);
-    window.addEventListener("keydown", key);
-    return () => {
-      window.removeEventListener("scroll", track);
-      window.removeEventListener("keydown", key);
-    };
-  }, []);
+  const [src, change] = useState(portrait && portrait !== "/portrait.svg" ? portrait : "/me.png");
   useGSAP(
     () => {
       const el = root.current,
@@ -351,43 +325,7 @@ export default function Hero({ name, short, role, portrait }) {
       className="waiting group relative h-svh overflow-clip bg-[radial-gradient(ellipse_at_50%_56%,#161819,transparent_65%)] [&.waiting>*]:invisible [&.waiting>*]:animate-[recover_10ms_2s_forwards] motion-reduce:[&.waiting>*]:[animation-delay:0s] compact:after:absolute compact:after:inset-x-0 compact:after:bottom-0 compact:after:h-[22%] compact:after:bg-linear-to-b compact:after:from-transparent compact:after:to-[#030404] compact:after:pointer-events-none"
       ref={root}
     >
-      <header className="chrome fixed top-0 z-50 flex h-[72px] w-full items-center justify-between border-b border-[#ffffff18] bg-[#030404] px-[3.1vw] uppercase transition-all duration-300 hover:border-[#ffffff2a] hover:bg-[#1a1a1c] compact:h-[60px] compact:px-[5%] short:h-[46px]">
-        <a
-          className="text-[clamp(16px,1.4vw,24px)] font-[850] tracking-[-0.055em] transition-colors duration-300 hover:text-[#f2f1ec]"
-          href="#home"
-          onClick={() => toggle(false)}
-        >
-          {name}
-        </a>
-        <button
-          className="hidden compact:block transition-colors duration-300 hover:text-[#f2f1ec]"
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-          onClick={() => toggle(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-        <nav
-          className={
-            "flex items-center gap-[2.3vw] text-[11px] font-[550] tracking-[0.09em] max-[901px]:gap-[1.5vw] max-[901px]:text-[10px] " +
-            (open
-              ? "compact:absolute compact:top-full compact:left-0 compact:grid compact:w-full compact:gap-0 compact:bg-[#080808] compact:px-[6%] compact:py-3 compact:text-[13px]"
-              : "compact:hidden")
-          }
-        >
-          {links.map((l) => (
-            <a
-              className="relative text-[#c6c6c6] transition-colors duration-300 hover:text-white aria-[current=location]:text-white aria-[current=location]:after:absolute aria-[current=location]:after:-bottom-[7px] aria-[current=location]:after:left-0 aria-[current=location]:after:h-px aria-[current=location]:after:w-full aria-[current=location]:after:bg-white aria-[current=location]:after:transition-all aria-[current=location]:after:duration-500 aria-[current=location]:after:ease-out compact:py-[14px] compact:aria-[current=location]:after:bottom-[6px] compact:aria-[current=location]:after:w-[22px]"
-              key={l}
-              href={"#" + l.toLowerCase()}
-              aria-current={l === active ? "location" : undefined}
-              onClick={() => toggle(false)}
-            >
-              {l}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <Header name={name} />
       <h1 className="sr-only">
         {name} — {role} portfolio
       </h1>

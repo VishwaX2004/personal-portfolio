@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 export default function Work({ list, detail = false }) {
   return list.length ? (
-    list.map((p) => ["metal-garage", "kyro-fragrance"].includes(p.slug) ? (
+    list.map((p) => ["metal-garage", "kyro-fragrance", "smart-pos"].includes(p.slug) ? (
       <GarageCard key={p.slug} project={p} detail={detail} />
     ) : (
       <article

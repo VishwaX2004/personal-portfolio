@@ -8,7 +8,7 @@ export const metadata = {
 export default function Layout({ children }) {
   return (
     <html
-      className="scroll-smooth scroll-pt-[72px] bg-[#030404] text-[#f7f7f5] [font-family:'Inter_Variable',Arial,sans-serif] [color-scheme:dark] motion-reduce:scroll-auto"
+      className="scroll-smooth [--header-height:72px] compact:[--header-height:60px] short:[--header-height:46px] scroll-pt-[var(--header-height)] bg-[#030404] text-[#f7f7f5] [font-family:'Inter_Variable',Arial,sans-serif] [color-scheme:dark] motion-reduce:scroll-auto"
       lang="en"
     >
       <body

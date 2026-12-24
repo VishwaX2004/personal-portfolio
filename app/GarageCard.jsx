@@ -4,6 +4,7 @@ import { media } from "../lib/content.js";
 import StoreTour from "./StoreTour.jsx";
 
 export default function GarageCard({ project, detail }) {
+  const pos = project.slug === "smart-pos";
   const kyro = project.slug === "kyro-fragrance";
   const screens = [project.cover, ...project.gallery].filter(Boolean).map((item) => ({
     ...item, src: media(item),
@@ -11,11 +12,11 @@ export default function GarageCard({ project, detail }) {
   return (
     <article data-reveal className="my-8 overflow-hidden rounded-[26px] border border-white/15 bg-[#101010]">
       <div className="grid items-center lg:grid-cols-[1.45fr_1fr]">
-        <StoreTour screens={screens} name={project.title + " " + project.accent} kyro={kyro} />
+        <StoreTour screens={screens} name={project.title + " " + project.accent} slug={project.slug} />
         <div className="p-5 sm:p-8 xl:p-11">
           <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-[#ffae42]">
             <span aria-hidden className="h-3 w-7 -skew-x-[22deg] bg-[repeating-linear-gradient(90deg,currentColor_0_5px,transparent_5px_9px)]" />
-            E-commerce
+            {pos ? "Retail management" : "E-commerce"}
           </div>
           <h3 className="mt-5 text-[clamp(34px,4.4vw,68px)] leading-none font-bold tracking-[-0.065em]">
             {project.title} <em className="font-serif font-normal">{project.accent}</em>
@@ -33,12 +34,16 @@ export default function GarageCard({ project, detail }) {
       </div>
       {detail && <div className="grid gap-8 border-t border-white/15 p-6 sm:p-10 md:grid-cols-2">
         <div>
-          <h2 className="mb-4 text-3xl font-bold tracking-tight">{kyro ? "Choosing a fragrance online" : "Building for collectors"}</h2>
+          <h2 className="mb-4 text-3xl font-bold tracking-tight">{pos ? "From checkout to stock levels" : kyro ? "Choosing a fragrance online" : "Building for collectors"}</h2>
           <p className="leading-7 text-zinc-300">{project.study}</p>
-          <p className="mt-4 leading-7 text-zinc-300">{kyro ? "I connected the storefront to MongoDB through Next.js APIs, stored product photography in Supabase Storage and deployed the site on Vercel." : "I also built a dashboard where the store team can check low stock, review sales and update delivery and payment status."}</p>
+          <p className="mt-4 leading-7 text-zinc-300">{pos ? "I learned how a single checkout action connects the cashier interface to the database. When the cashier completes a sale, PHP records it and updates the stock count for that branch in MySQL." : kyro ? "I connected the storefront to MongoDB through Next.js APIs, stored product photography in Supabase Storage and deployed the site on Vercel." : "I also built a dashboard where the store team can check low stock, review sales and update delivery and payment status."}</p>
         </div>
         <dl className="divide-y divide-white/15">
-          {(kyro ? [
+          {(pos ? [
+            ["Cashiers", "Check branch stock, process sales, apply discounts, calculate change and submit returns."],
+            ["Branch managers", "Monitor inventory, request products from suppliers, track transfers and record damaged items."],
+            ["Administrators", "Manage users, roles, branches, products and suppliers. Review sales, revenue, stock levels and damaged items across branches, then export the report as a CSV."],
+          ] : kyro ? [
             ["Customer accounts", "Shoppers can register, sign in with Google and manage their profiles."],
             ["Cart and checkout", "Customers choose a decant size, check out and follow each purchase in their order history."],
             ["Store management", "The admin dashboard lets staff manage fragrances, customers and orders in one place."],
