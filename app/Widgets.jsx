@@ -217,9 +217,6 @@ export function Gallery({ names }) {
       className="w-full py-8 grid items-center grid-cols-[35%_59%] gap-[6%] compact:grid-cols-1 compact:gap-[34px]"
     >
       <div>
-        <small className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
-          More examples
-        </small>
         <h2 className="my-[22px] pb-[0.08em] text-[clamp(34px,4vw,68px)] font-[850] leading-[0.95] tracking-[-0.08em] compact:text-[13vw] bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)] bg-clip-text text-transparent">
           Storefront
         </h2>

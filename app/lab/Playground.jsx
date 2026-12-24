@@ -1,4 +1,4 @@
-﻿import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import Lab from "./Lab.jsx";
 const sources = [
   readFileSync(process.cwd() + "/app/lab/Magnetic.jsx", "utf8"),

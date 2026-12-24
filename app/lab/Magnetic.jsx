@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 export default function Magnetic() {

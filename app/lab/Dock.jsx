@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { House, Compass, Bookmark } from "lucide-react";
 export default function Dock() {

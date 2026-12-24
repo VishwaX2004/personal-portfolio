@@ -4,6 +4,7 @@ function FooterBar({ name, projects = false }) {
   return (
     <footer className="flex items-center gap-[30px] border-t border-[#333] px-[6%] py-[30px] [&_a:first-child]:ml-auto compact:gap-[14px] compact:text-[9px] compact:tracking-[0.04em] font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
       © {new Date().getFullYear()} {name}
+      <span>Full Stack Developer · Colombo . Sri Lanka</span>
       <a href={projects ? "/#project" : "#project"}>Work</a>
       <a href={projects ? "#top" : "#home"}>Back to top ↑</a>
     </footer>
