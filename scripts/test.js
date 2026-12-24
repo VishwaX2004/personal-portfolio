@@ -8,11 +8,11 @@ import {
   profileSchema,
 } from "../lib/content.js";
 import { POST } from "../app/api/contact/route.js";
-test("profile and four unpublished drafts", () => {
+test("profile, Metal Garage and three drafts", () => {
   profileSchema.parse(profile);
   assert.equal(projects.length, 4);
   projects.forEach((p) =>
-    assert.equal(projectSchema.parse(p).published, false),
+    assert.equal(projectSchema.parse(p).published, p.slug === "metal-garage"),
   );
 });
 test("contact rejects invalid input and unavailable storage, persists valid input and throttles", async () => {

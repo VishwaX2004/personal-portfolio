@@ -1,9 +1,12 @@
+import GarageCard from "./GarageCard.jsx";
 import { media } from "../lib/content.js";
 import Link from "next/link";
 import Image from "next/image";
 export default function Work({ list, detail = false }) {
   return list.length ? (
-    list.map((p) => (
+    list.map((p) => p.slug === "metal-garage" ? (
+      <GarageCard key={p.slug} project={p} detail={detail} />
+    ) : (
       <article
         className="group/work mt-[9vw] grid items-center grid-cols-[1.35fr_1fr] gap-[6vw] [&:nth-of-type(even)]:grid-cols-[1fr_1.35fr] compact:grid-cols-1! compact:gap-[34px] compact:mt-20"
         key={p.slug}

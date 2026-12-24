@@ -22,7 +22,7 @@ export default async function Home() {
       <Services rows={p.services} />
       <section
         id="project"
-        className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)]"
+        className="mx-auto w-[min(87%,1360px)] py-[clamp(10px,5vw,5px)]"
       >
         <div className="grid items-center gap-[6vw] compact:grid-cols-1 compact:gap-[34px] grid-cols-2">
           <h2
@@ -39,13 +39,13 @@ export default async function Home() {
           </h2>
           <div>
             <p className="mt-[18px] mb-7 max-w-[40ch] text-[clamp(16px,1.3vw,22px)] leading-[1.6] text-[#b7b7bc]">
-              Online stores, studio websites and a campus housing concept.
+              Explore my full-stack projects, from the storefront to the systems behind checkout.
             </p>
             <Link
               className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#aaaaac] min-h-[43px] text-sm tracking-[-0.02em] hover:bg-[#f2f1ec] hover:text-[#101010] px-[25px] bg-[#f2f1ec] text-[#101010] hover:bg-[#cec8bb]!"
               href="/projects"
             >
-              Read more ↗
+              All projects ↗
             </Link>
           </div>
         </div>

@@ -1,0 +1,48 @@
+﻿import Link from "next/link";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { media } from "../lib/content.js";
+import StoreTour from "./StoreTour.jsx";
+
+export default function GarageCard({ project, detail }) {
+  const screens = [project.cover, ...project.gallery].filter(Boolean).map((item) => ({
+    ...item, src: media(item),
+  }));
+  return (
+    <article data-reveal className="my-8 overflow-hidden rounded-[26px] border border-white/15 bg-[#101010]">
+      <div className="grid items-center lg:grid-cols-[1.45fr_1fr]">
+        <StoreTour screens={screens} />
+        <div className="p-5 sm:p-8 xl:p-11">
+          <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-[#ffae42]">
+            <span aria-hidden className="h-3 w-7 -skew-x-[22deg] bg-[repeating-linear-gradient(90deg,currentColor_0_5px,transparent_5px_9px)]" />
+            E-commerce
+          </div>
+          <h3 className="mt-5 text-[clamp(34px,4.4vw,68px)] leading-none font-bold tracking-[-0.065em]">
+            {project.title} <em className="font-serif font-normal">{project.accent}</em>
+          </h3>
+          <p className="mt-4 max-w-[46ch] leading-relaxed text-zinc-300">{project.summary}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {project.stack.map(name => <li key={name} className="rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-200">{name}</li>)}
+          </ul>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+            {!detail && <Link href="/projects/metal-garage" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-black hover:bg-[#ffae42]">View project <ArrowRight size={16} /></Link>}
+            {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 hover:text-[#ffae42]">Visit store <ArrowUpRight size={17} /></a>}
+          </div>
+        </div>
+      </div>
+      {detail && <div className="grid gap-8 border-t border-white/15 p-6 sm:p-10 md:grid-cols-2">
+        <div>
+          <h2 className="mb-4 text-3xl font-bold tracking-tight">Building for collectors</h2>
+          <p className="leading-7 text-zinc-300">{project.study}</p>
+          <p className="mt-4 leading-7 text-zinc-300">I also built a dashboard where the store team can check low stock, review sales and update delivery and payment status.</p>
+        </div>
+        <dl className="divide-y divide-white/15">
+          {[
+            ["Google Authentication", "Collectors sign in with Google to access their order history."],
+            ["Supabase Storage", "I stored product photos in the cloud so shoppers can compare models in the catalog."],
+            ["PayHere", "I integrated PayHere so customers can pay online at checkout."],
+          ].map(([name, text]) => <div className="py-4 first:pt-0" key={name}><dt className="font-semibold">{name}</dt><dd className="mt-1 text-zinc-300">{text}</dd></div>)}
+        </dl>
+      </div>}
+    </article>
+  );
+}
