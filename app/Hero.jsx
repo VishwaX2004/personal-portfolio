@@ -355,7 +355,9 @@ export default function Hero({ name, short, role, portrait }) {
           alt={name}
           src={src}
           onError={() => change("/me.png")}
-          priority
+          preload
+          fetchPriority="high"
+          sizes="80.4svh"
           width={1254}
           height={1254}
         />

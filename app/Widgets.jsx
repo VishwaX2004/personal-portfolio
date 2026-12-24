@@ -82,11 +82,13 @@ export function Contact({ online }) {
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
+                if (status === "Sending…") return;
                 const form = e.currentTarget;
                 set("Sending…");
                 try {
                   const r = await fetch("/api/contact", {
                     method: "POST",
+                    signal: AbortSignal.timeout(30000),
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(
                       Object.fromEntries(new FormData(form)),

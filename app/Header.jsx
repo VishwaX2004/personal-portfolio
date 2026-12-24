@@ -34,11 +34,19 @@ export default function Header({ name, projects = false }) {
       if (e.key === "Escape") toggle(false);
     }
     track();
-    window.addEventListener("scroll", track);
+    let frame;
+    function schedule() {
+      frame ??= requestAnimationFrame(() => {
+        frame = undefined;
+        track();
+      });
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", track);
     window.addEventListener("keydown", key);
     return () => {
-      window.removeEventListener("scroll", track);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", track);
       window.removeEventListener("keydown", key);
     };

@@ -18,10 +18,20 @@ test("profile, four published projects and three drafts", () => {
   assert.equal(projects[3].cover.path, "projects/crystal-beauty-clear/p1.jpg");
   assert.equal(projects[3].gallery.length, 5);
   projects.forEach((p) =>
-    assert.equal(projectSchema.parse(p).published, ["metal-garage", "kyro-fragrance", "smart-pos", "crystal-beauty-clear"].includes(p.slug)),
+    assert.equal(
+      projectSchema.parse(p).published,
+      [
+        "metal-garage",
+        "kyro-fragrance",
+        "smart-pos",
+        "crystal-beauty-clear",
+      ].includes(p.slug),
+    ),
   );
 });
 test("contact rejects invalid input and unavailable storage, persists valid input and throttles", async () => {
+  delete process.env.RESEND_API_KEY;
+  delete process.env.RESEND_API_KEY_FILE;
   const body = {
     email: "test@example.com",
     name: "Local Test",
@@ -55,5 +65,35 @@ test("contact rejects invalid input and unavailable storage, persists valid inpu
     await d.dropDatabase();
     await client.close();
     await (await import("../lib/db.js")).closeDB();
+  }
+});
+
+test("contact rejects invalid requests before accessing storage", async () => {
+  for (const [body, headers, status] of [
+    ["{}", { "sec-fetch-site": "cross-site" }, 403],
+    ["{}", { "content-type": "text/plain" }, 415],
+    ["{", {}, 400],
+    ["é".repeat(8100), {}, 413],
+    [
+      JSON.stringify({
+        name: "Test",
+        email: "test@example.com",
+        message: "Example message",
+        extra: true,
+      }),
+      {},
+      400,
+    ],
+  ]) {
+    const response = await POST(
+      new Request("http://localhost/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json", ...headers },
+        body,
+      }),
+    );
+    assert.equal(response.status, status);
+    assert.deepEqual(await response.json(), { ok: false });
+    assert.equal(response.headers.get("cache-control"), "no-store");
   }
 });
