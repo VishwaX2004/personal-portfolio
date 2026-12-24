@@ -38,7 +38,8 @@ export default function Hero({ name, short, role, portrait }) {
         lastWidth = w;
         lastHeight = h;
         // Keep the swing, bounce and letter arcs in one scaled coordinate system.
-        const scale = Math.min(
+        const mobileScale = matchMedia("(width < 768px)").matches ? 1.045 : 1;
+        const scale = mobileScale * Math.min(
           w / (portraitLayout ? 1125 : 1440),
           (h / 810) * 1.22,
         );
@@ -349,7 +350,7 @@ export default function Hero({ name, short, role, portrait }) {
           </span>
         ))}
       </div>
-      <div className="portrait pointer-events-none absolute inset-x-0 bottom-0 flex h-[80.4%] justify-center">
+      <div className="portrait pointer-events-none absolute inset-x-0 bottom-0 flex h-[80.4%] compact:h-[72%] justify-center">
         <Image
           className="aspect-square h-full w-auto max-w-none shrink-0 object-contain object-bottom"
           alt={name}
@@ -357,7 +358,7 @@ export default function Hero({ name, short, role, portrait }) {
           onError={() => change("/me.png")}
           preload
           fetchPriority="high"
-          sizes="80.4svh"
+          sizes="(width < 768px) 72svh, 80.4svh"
           width={1254}
           height={1254}
         />
