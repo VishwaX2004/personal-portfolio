@@ -351,7 +351,8 @@ export function Contact({ online }) {
                   });
                   if (r.status === 201) {
                     form.reset();
-                    set("Message received. Thank you!");
+                    const { forwarded } = await r.json();
+                    set(forwarded ? "Message received. Thank you!" : "Message saved. Email delivery wasn't confirmed. You can also use the email link in the footer.");
                   } else
                     set(
                       r.status === 429

@@ -1,5 +1,6 @@
-import { ArrowUpRight, BadgeCheck, GraduationCap, MapPin } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Mail, GraduationCap, MapPin } from "lucide-react";
 import { Skills } from "./Widgets.jsx";
+import { contactEmail } from "../lib/contact.js";
 import { about } from "../lib/content.js";
 
 export default function About({ profile }) {
@@ -35,11 +36,15 @@ export default function About({ profile }) {
               {last.join(" ")}
             </span>
           </h2>
-          <div className="mt-[3svh] flex items-center gap-2 text-[15px] max-md:mt-[1.2svh] max-md:text-sm text-zinc-400">
+          <div className="mt-[3svh] flex items-center gap-2 text-[15px] max-md:mt-1 max-md:text-sm text-zinc-400">
             <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
             {about.city}, {profile.location}
           </div>
-          <div className="mt-[4svh] flex flex-wrap gap-3 max-md:mt-[2svh] max-md:gap-2">
+          <a href={"mailto:" + contactEmail} className="mt-2 max-md:mt-1 flex w-fit items-center gap-2 text-sm max-md:text-xs text-zinc-300 hover:text-white hover:underline underline-offset-4 short:text-[11px]">
+            <Mail size={16} strokeWidth={1.6} aria-hidden="true" />
+            {contactEmail}
+          </a>
+          <div className="mt-[2.5svh] flex flex-wrap gap-3 max-md:mt-1 max-md:gap-2">
             {[["LinkedIn", linkedin], ["GitHub", about.github]].map(([label, href]) => (
               <a
                 key={label}

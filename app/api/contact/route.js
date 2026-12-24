@@ -1,3 +1,4 @@
+import { forwardMessage } from "../../../lib/contact-mail.js";
 import { db } from "../../../lib/db.js";
 import { z } from "zod";
 import { createHash } from "node:crypto";
@@ -42,10 +43,22 @@ export async function POST(req) {
       message,
       createdAt: new Date(),
       status: "new",
+      notification: "pending",
     });
-    return result.acknowledged
-      ? Response.json({ ok: true }, { status: 201 })
-      : fail(503);
+    if (!result.acknowledged) return fail(503);
+    const notification = await forwardMessage(input, result.insertedId).catch(
+      () => "unknown",
+    );
+    await d
+      .collection("messages")
+      .updateOne({ _id: result.insertedId }, { $set: { notification } })
+      .catch(() =>
+        console.error("Could not update contact notification status"),
+      );
+    return Response.json(
+      { ok: true, forwarded: notification === "accepted" },
+      { status: 201 },
+    );
   } catch {
     return fail(503);
   }

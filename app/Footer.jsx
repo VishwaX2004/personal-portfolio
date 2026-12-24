@@ -1,40 +1,54 @@
 import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
+import { contactEmail } from "../lib/contact.js";
 import { about } from "../lib/content.js";
 import { Contact } from "./Widgets.jsx";
 import styles from "./Footer.module.css";
 
-function Monogram() {
+function PaperPlane() {
   return (
     <svg aria-hidden="true" className={styles.art} viewBox="0 0 410 410">
       <defs>
-        <linearGradient id="vp-metal" x1="0" y1="0" x2="0.25" y2="1">
-          <stop stopColor="#fafaf8" />
-          <stop offset=".32" stopColor="#edeef0" />
-          <stop offset=".64" stopColor="#a8abb4" />
-          <stop offset="1" stopColor="#464d5a" />
+        <linearGradient id="plane-wing" x1=".25" y1="0" x2=".65" y2="1">
+          <stop stopColor="#fff" />
+          <stop offset=".58" stopColor="#e4e5e9" />
+          <stop offset="1" stopColor="#9297a1" />
         </linearGradient>
-        <linearGradient id="vp-fold" x1="0" y1="0" x2=".35" y2=".8">
-          <stop stopColor="#dadce1" />
-          <stop offset=".55" stopColor="#787d87" />
-          <stop offset="1" stopColor="#24252b" />
+        <linearGradient id="plane-fold" x1="0" y1="1" x2="1" y2="0">
+          <stop stopColor="#343842" />
+          <stop offset=".4" stopColor="#858995" />
+          <stop offset="1" stopColor="#f6f6f8" />
         </linearGradient>
       </defs>
-      <g fill="none" stroke="#acafb9" opacity=".38">
+      <g fill="none" stroke="#b8bac4" strokeWidth="2" strokeLinecap="round">
         <path
-          d="M12 105H398 M12 305H398 M28 82V328 M382 82V328 M244.28 82L155.72 328 M258.28 82L169.72 328"
-          strokeDasharray="3 6"
+          className={styles.trail}
+          strokeDasharray="5 8"
+          d="M16 334C48 379 145 360 115 310C89 266 41 314 81 332C107 344 149 323 174 288"
         />
-        <path
-          d="M20 105h16m-8-8v16 M374 105h16m-8-8v16 M20 305h16m-8-8v16 M374 305h16m-8-8v16"
-          strokeWidth="2"
-        />
+        <circle cx="16" cy="334" r="4" fill="#f7f7f5" stroke="none" />
       </g>
-      <g className={styles.initials} fill="url(#vp-metal)">
-        <path d="M28 105H92L164 305H100Z" fill="url(#vp-fold)" />
-        <path d="M100 305L172 105H236L164 305Z" />
+      <g className={styles.plane} strokeLinejoin="round" strokeWidth="1">
         <path
-          fillRule="evenodd"
-          d="M250 105H324C370 105 391 134 378 176C365 219 335 248 279 248H262.5L242 305H178Z M297 152L279 202H294C307 202 320 194 325 178C331 161 323 152 311 152Z"
+          d="M58 158L373 50L149 198Z"
+          fill="url(#plane-wing)"
+          stroke="#f5f5f6"
+        />
+        <path
+          d="M149 198L373 50L185 274Z"
+          fill="url(#plane-fold)"
+          stroke="#9599a2"
+        />
+        <path d="M185 274L193 211L239 237Z" fill="#626773" stroke="#818692" />
+        <path
+          d="M193 211L373 50L307 293Z"
+          fill="url(#plane-wing)"
+          stroke="#e4e5ea"
+        />
+        <path
+          d="M149 198L373 50L193 211L185 274"
+          fill="none"
+          stroke="#fff"
+          strokeOpacity=".72"
         />
       </g>
     </svg>
@@ -68,13 +82,13 @@ export default function Footer({ profile: p, online, projects = false }) {
           </h2>
           <div className={styles.actions}>
             <Contact online={online} />
-            {p.email && <a href={"mailto:" + p.email}>{p.email}</a>}
+            <a href={"mailto:" + contactEmail}>{contactEmail}</a>
             {p.phone && <a href={"tel:" + p.phone}>{p.phone}</a>}
             {p.whatsapp && (
               <a href={"https://wa.me/" + p.whatsapp}>WhatsApp ↗</a>
             )}
           </div>
-          <Monogram />
+          <PaperPlane />
         </div>
         <div className={styles.rail}>
           <div>
