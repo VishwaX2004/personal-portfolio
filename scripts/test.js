@@ -8,11 +8,13 @@ import {
   profileSchema,
 } from "../lib/content.js";
 import { POST } from "../app/api/contact/route.js";
-test("profile, Metal Garage and three drafts", () => {
+test("profile, two published stores and three drafts", () => {
   profileSchema.parse(profile);
-  assert.equal(projects.length, 4);
+  assert.equal(projects.length, 5);
+  assert.equal(projects[1].cover.path, "projects/kyro-fragrance/k1.jpeg");
+  assert.equal(projects[1].gallery.length, 8);
   projects.forEach((p) =>
-    assert.equal(projectSchema.parse(p).published, p.slug === "metal-garage"),
+    assert.equal(projectSchema.parse(p).published, ["metal-garage", "kyro-fragrance"].includes(p.slug)),
   );
 });
 test("contact rejects invalid input and unavailable storage, persists valid input and throttles", async () => {
