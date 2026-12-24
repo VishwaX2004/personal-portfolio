@@ -1,76 +1,106 @@
+import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
+import { about } from "../lib/content.js";
 import { Contact } from "./Widgets.jsx";
+import styles from "./Footer.module.css";
 
-function FooterBar({ name, projects = false }) {
+function Monogram() {
   return (
-    <footer className="flex items-center gap-[30px] border-t border-[#333] px-[6%] py-[30px] [&_a:first-child]:ml-auto compact:gap-[14px] compact:text-[9px] compact:tracking-[0.04em] font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
-      © {new Date().getFullYear()} {name}
-      <span>Full Stack Developer · Colombo . Sri Lanka</span>
-      <a href={projects ? "/#project" : "#project"}>Work</a>
-      <a href={projects ? "#top" : "#home"}>Back to top ↑</a>
-    </footer>
+    <svg aria-hidden="true" className={styles.art} viewBox="0 0 410 410">
+      <defs>
+        <linearGradient id="vp-metal" x1="0" y1="0" x2="0.25" y2="1">
+          <stop stopColor="#fafaf8" />
+          <stop offset=".32" stopColor="#edeef0" />
+          <stop offset=".64" stopColor="#a8abb4" />
+          <stop offset="1" stopColor="#464d5a" />
+        </linearGradient>
+        <linearGradient id="vp-fold" x1="0" y1="0" x2=".35" y2=".8">
+          <stop stopColor="#dadce1" />
+          <stop offset=".55" stopColor="#787d87" />
+          <stop offset="1" stopColor="#24252b" />
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="#acafb9" opacity=".38">
+        <path
+          d="M12 105H398 M12 305H398 M28 82V328 M382 82V328 M244.28 82L155.72 328 M258.28 82L169.72 328"
+          strokeDasharray="3 6"
+        />
+        <path
+          d="M20 105h16m-8-8v16 M374 105h16m-8-8v16 M20 305h16m-8-8v16 M374 305h16m-8-8v16"
+          strokeWidth="2"
+        />
+      </g>
+      <g className={styles.initials} fill="url(#vp-metal)">
+        <path d="M28 105H92L164 305H100Z" fill="url(#vp-fold)" />
+        <path d="M100 305L172 105H236L164 305Z" />
+        <path
+          fillRule="evenodd"
+          d="M250 105H324C370 105 391 134 378 176C365 219 335 248 279 248H262.5L242 305H178Z M297 152L279 202H294C307 202 320 194 325 178C331 161 323 152 311 152Z"
+        />
+      </g>
+    </svg>
   );
 }
-
 export default function Footer({ profile: p, online, projects = false }) {
+  const links = new Map([
+    ["linkedin", ["LinkedIn", about.linkedin]],
+    ["github", ["GitHub", about.github]],
+  ]);
+  for (const [name, url] of Object.entries(p.socials)) {
+    const key = name.toLowerCase();
+    links.set(key, [links.get(key)?.[0] || name, url]);
+  }
   return (
     <section
-      className="flex min-h-[calc(100svh_-_var(--header-height))] justify-between flex-col bg-[repeating-linear-gradient(117deg,#050506_0%,#111113_9%,#1e1e20_12%,#080809_15%,#040405_25%)] [&_h2]:text-[clamp(48px,6.5vw,104px)] [&_h3]:text-[clamp(26px,3.1vw,60px)]"
       id="contact"
+      aria-labelledby="contact-title"
+      className={styles.section}
     >
-      <div className="mx-auto w-[min(87%,1360px)] py-[clamp(80px,10vw,165px)] grid items-center gap-[6vw] compact:grid-cols-1 compact:gap-[34px] grid-cols-2">
-        <div data-reveal>
-          {p.available && (
-            <small className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
-              ● Available for work
-            </small>
-          )}
-          <h2 className="my-[22px] pb-[0.08em] text-[clamp(54px,8.1vw,138px)] font-[850] leading-[0.95] tracking-[-0.08em] compact:text-[13vw] bg-[linear-gradient(#fafaf8_13%,#edeef0_29%,#c9cdd2_49%,#777e89_72%,#464d5a_87%)] bg-clip-text text-transparent">
-            Get in touch
-          </h2>
-          <p className="mt-[18px] mb-7 max-w-[40ch] text-[clamp(16px,1.3vw,22px)] leading-[1.6] text-[#b7b7bc]">
-            Have a project in mind? Tell me what you’re building.
-          </p>
-          <Contact online={online} />
+      <div className={styles.inner}>
+        <div className={styles.meta}>
+          <span>{p.available ? "● Available for work" : "Get in touch"}</span>
+          <span>
+            <MapPin size={14} aria-hidden="true" /> {about.city}, Sri Lanka
+          </span>
         </div>
-        <div className="rounded-[20px] border border-[#ffffff19] p-[clamp(25px,3.6vw,60px)] bg-[#191a1bbb]">
-          <small className="font-mono text-[11px] leading-normal font-medium uppercase tracking-[0.13em] text-[#b8b9bf]">
-            Contact details
-          </small>
-          <h3 className="my-[18px] text-[clamp(40px,5vw,86px)] font-[750] leading-none tracking-[-0.065em]">
-            {p.name}
-          </h3>
-          <p className="mt-[18px] mb-7 max-w-[40ch] text-[clamp(16px,1.3vw,22px)] leading-[1.6] text-[#b7b7bc]">
-            {p.role} · {p.location}
-          </p>
-          <div className="flex gap-3 flex-wrap">
-            {p.email && (
-              <a
-                className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#aaaaac] min-h-[43px] text-sm tracking-[-0.02em] hover:bg-[#f2f1ec] hover:text-[#101010] px-[25px]"
-                href={"mailto:" + p.email}
-              >
-                {p.email}
-              </a>
-            )}
-            {p.phone && (
-              <a
-                className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#aaaaac] min-h-[43px] text-sm tracking-[-0.02em] hover:bg-[#f2f1ec] hover:text-[#101010] px-[25px]"
-                href={"tel:" + p.phone}
-              >
-                {p.phone}
-              </a>
-            )}
+        <div className={styles.hero}>
+          <h2 id="contact-title">
+            Let’s work <em>together.</em>
+          </h2>
+          <div className={styles.actions}>
+            <Contact online={online} />
+            {p.email && <a href={"mailto:" + p.email}>{p.email}</a>}
+            {p.phone && <a href={"tel:" + p.phone}>{p.phone}</a>}
             {p.whatsapp && (
-              <a href={"https://wa.me/" + p.whatsapp}>WhatsApp</a>
+              <a href={"https://wa.me/" + p.whatsapp}>WhatsApp ↗</a>
             )}
-            {Object.entries(p.socials).map(([k, v]) => (
-              <a key={k} href={v}>
-                {k} ↗
+          </div>
+          <Monogram />
+        </div>
+        <div className={styles.rail}>
+          <div>
+            <h3>{p.name}</h3>
+            <p>
+              {p.role} · Co-founder at {about.company}
+            </p>
+          </div>
+          <nav aria-label="Social profiles">
+            {Array.from(links, ([key, [name, url]]) => (
+              <a key={key} href={url} target="_blank" rel="noopener noreferrer">
+                {name} <ArrowUpRight size={19} aria-hidden="true" />
               </a>
             ))}
-          </div>
+          </nav>
         </div>
+        <footer className={styles.meta}>
+          <span>
+            © {new Date().getFullYear()} {p.name}
+          </span>
+          <a href={projects ? "/#project" : "#project"}>Work</a>
+          <a href={projects ? "#top" : "#home"}>
+            Back to top <ArrowUp size={15} aria-hidden="true" />
+          </a>
+        </footer>
       </div>
-      <FooterBar name={p.name} projects={projects} />
     </section>
   );
 }
