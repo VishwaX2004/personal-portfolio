@@ -7,11 +7,11 @@ const config = {
         protocol: "https",
         hostname: new URL(
           process.env.SUPABASE_URL ||
-            "https://fokxogdanufsejjytfvz.supabase.co",
+            "https://wepcbpxtsqjfxjqfmchl.supabase.co",
         ).hostname,
         pathname:
           "/storage/v1/object/public/" +
-          (process.env.SUPABASE_BUCKET || "portfolio-images") +
+          (process.env.SUPABASE_BUCKET || "images") +
           "/**",
       },
     ],

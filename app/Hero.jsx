@@ -13,7 +13,7 @@ export default function Hero({ name, short, role, portrait }) {
     timeline = useRef(null);
   const [open, toggle] = useState(false),
     [active, set] = useState("Home"),
-    [src, change] = useState("/me.png");
+    [src, change] = useState(portrait && portrait !== "/portrait.svg" ? portrait : "/me.png");
   useEffect(() => {
     function track() {
       set(
@@ -414,7 +414,7 @@ export default function Hero({ name, short, role, portrait }) {
       <div className="portrait pointer-events-none absolute inset-x-0 bottom-0 flex h-[80.4%] justify-center">
         <Image
           className="aspect-square h-full w-auto max-w-none shrink-0 object-contain object-bottom"
-          alt={src === "/me.png" ? "Illustrated silhouette" : name}
+          alt={name}
           src={src}
           onError={() => change("/me.png")}
           priority

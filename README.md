@@ -33,7 +33,7 @@ The seed command indexes the profile key and project slug uniquely, sorts publis
 
 The local fallback paths are in lib/assets.json. Place a replacement in public and change its path in the manifest. For the hero use a tightly cropped transparent waist-up PNG or WebP around 1200 × 1600 with the head fully visible and dark clothing. The bundled silhouette follows the supplied motion guide. The four device graphics are illustrative concepts.
 
-For hosted images create a public portfolio-images bucket in Supabase. Permit public delivery of known image URLs and remove any policies granting anonymous or ordinary authenticated users insert, update or delete privileges on this bucket. Only upload artwork approved for public viewing. Set SUPABASE_URL and supply SUPABASE_SECRET_KEY privately to the local upload process. Never expose the secret in client code. The anonymous key cannot authorize owner uploads. Seed the destination database first.
+For hosted images use the public images bucket in Supabase. Permit public delivery of known image URLs and remove any policies granting anonymous or ordinary authenticated users insert, update or delete privileges on this bucket. Only upload artwork approved for public viewing. Set SUPABASE_URL and supply SUPABASE_SECRET_KEY privately to the local upload process. Never expose the secret in client code. The anonymous key cannot authorize owner uploads. The uploader can initialize the main profile and built-in project records. Other projects must already exist. The local upload command can also read SUPABASE_SECRET_KEY_FILE from .env.local. Keep this file outside version control.
 
 ```powershell
 npm.cmd run upload -- portrait main "C:\Images\portrait.png" "Vishwa Pramuditha"
