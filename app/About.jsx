@@ -13,9 +13,9 @@ export default function About({ profile }) {
     <section
       id="about"
       aria-labelledby="about-name"
-      className="mx-auto flex min-h-[calc(100svh_-_72px)] w-[min(87%,1240px)] flex-col justify-center py-[clamp(12px,2.6svh,36px)] compact:-scroll-mt-3 compact:min-h-[calc(100svh_-_60px)] short:-scroll-mt-[26px] short:min-h-[calc(100svh_-_46px)] max-md:w-[92%] max-md:py-[1.5svh] [@media(max-height:620px)]:py-1 short:w-[94%]"
+      className="mx-auto flex min-h-[calc(100svh_-_72px)] w-[min(87%,1240px)] flex-col justify-evenly py-[clamp(12px,2.6svh,36px)] compact:-scroll-mt-3 compact:min-h-[calc(100svh_-_60px)] short:-scroll-mt-[26px] short:min-h-[calc(100svh_-_46px)] max-md:w-[92%] max-md:py-[1.5svh] [@media(max-height:620px)]:py-1 short:w-[94%]"
     >
-      <div className="flex items-center gap-5 max-md:[@media(max-height:620px)]:hidden short:hidden">
+      <div className="flex items-center gap-5 max-md:[@media(max-height:710px)]:hidden short:hidden">
         <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
           About me
         </span>
@@ -24,22 +24,22 @@ export default function About({ profile }) {
           01
         </span>
       </div>
-      <div className="mt-[clamp(16px,4svh,48px)] grid grid-cols-[0.92fr_1.08fr] items-start gap-[6vw] max-md:mt-[2svh] max-md:grid-cols-1 max-md:gap-[2svh] max-md:[@media(max-height:620px)]:mt-0 short:mt-0 short:grid-cols-[0.8fr_1.2fr] short:gap-[3vw]">
-        <div data-reveal>
+      <div className="mt-[clamp(14px,calc(10svh-50px),48px)] grid grid-cols-[0.92fr_1.08fr] items-center gap-[6vw] max-md:mt-[2svh] max-md:grid-cols-1 max-md:gap-[clamp(12px,calc(12svh-64px),44px)] max-md:[@media(max-height:710px)]:mt-0 short:mt-0 short:grid-cols-[0.8fr_1.2fr] short:gap-[3vw]">
+        <div className="w-full" data-reveal>
           <h2
             id="about-name"
-            className="text-[clamp(38px,5.65vw,82px)] leading-[1.02] font-[720] tracking-[-0.065em] max-md:text-[clamp(30px,min(9vw,5svh),54px)] max-md:[@media(max-height:620px)]:text-[7.5vw] short:text-[4.8vw]!"
+            className="text-[clamp(38px,5.65vw,82px)] leading-[1.08] font-[720] tracking-[-0.065em] max-md:text-[clamp(30px,min(9vw,5svh),54px)] max-md:[@media(max-height:760px)]:text-[7.5vw] short:text-[4.8vw]!"
           >
             {first}{" "}
-            <span className="block max-md:[@media(max-height:620px)]:inline short:block! bg-[linear-gradient(#f6f7fa_12%,#959ba5_95%)] bg-clip-text pb-[0.09em] text-transparent">
+            <span className="block max-md:[@media(max-height:760px)]:inline short:block! bg-[linear-gradient(#f6f7fa_12%,#959ba5_95%)] bg-clip-text pb-[0.09em] text-transparent">
               {last.join(" ")}
             </span>
           </h2>
-          <div className="mt-[2svh] flex items-center gap-2 text-[15px] max-md:mt-1 max-md:text-sm text-zinc-400">
+          <div className="mt-[3svh] flex items-center gap-2 text-[15px] max-md:mt-[1.2svh] max-md:text-sm text-zinc-400">
             <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
             {about.city}, {profile.location}
           </div>
-          <div className="mt-[3svh] flex flex-wrap gap-3 max-md:mt-[1.4svh] max-md:gap-2">
+          <div className="mt-[4svh] flex flex-wrap gap-3 max-md:mt-[2svh] max-md:gap-2">
             {[["LinkedIn", linkedin], ["GitHub", about.github]].map(([label, href]) => (
               <a
                 key={label}
@@ -70,15 +70,15 @@ export default function About({ profile }) {
           </div>
         </div>
         <div className="min-w-0" data-reveal>
-          <p className="max-w-[32ch] text-[clamp(20px,min(2.25vw,4svh),34px)] leading-[1.23] font-medium tracking-[-0.04em] text-balance short:text-lg">
-            I’m a full-stack developer and the founder of {about.company}.
+          <p className="max-w-[32ch] text-[clamp(20px,min(2.25vw,4svh),34px)] leading-[1.32] font-medium tracking-[-0.04em] text-balance short:text-lg">
+            I’m a full-stack developer and the co-founder of {about.company}.
           </p>
-          <p className="mt-[2svh] max-w-[58ch] max-md:mt-2 max-md:text-[14px] max-md:leading-[1.45] short:text-sm short:leading-snug text-[clamp(16px,1.2vw,18px)] leading-[1.7] tracking-[-0.012em] text-zinc-400">
+          <p className="mt-[3svh] max-w-[64ch] md:[@media(max-height:760px)]:text-base md:[@media(max-height:760px)]:leading-[1.6] max-md:mt-[1.8svh] max-md:text-[14px] max-md:leading-[1.55] short:text-sm short:leading-snug text-[clamp(16px,1.2vw,18px)] leading-[1.8] tracking-[-0.012em] text-zinc-400">
             {profile.bio}
           </p>
-          <ul className="mt-[2.5svh] max-md:mt-[1.5svh] divide-y divide-white/10 border-y border-white/10">
+          <ul className="mt-[3.5svh] max-md:mt-[1.5svh] md:[@media(max-height:760px)]:mt-4 divide-y divide-white/10 border-y border-white/10">
             {facts.map(({ Icon, title, detail }) => (
-              <li key={title} className="flex items-center gap-3 py-[clamp(8px,1.8svh,16px)] max-md:py-[1.1svh] short:py-1">
+              <li key={title} className="flex items-center gap-3 py-[clamp(10px,calc(7svh-35px),26px)] max-md:py-[clamp(6px,calc(6svh-32px),19px)] short:py-1!">
                 <Icon
                   aria-hidden="true"
                   className="size-[22px] shrink-0 text-zinc-400"

@@ -98,25 +98,25 @@ export default function Services({ rows }) {
       </div>
       <h2
         id="services-heading"
-        className="my-[clamp(12px,2.8svh,36px)] max-md:[@media(max-height:700px)]:mt-0 max-md:[@media(max-height:700px)]:mb-2 text-[clamp(36px,min(5.5vw,9svh),80px)] font-[720] leading-none tracking-[-0.065em]"
+        className="my-[clamp(12px,2.3svh,36px)] max-md:[@media(max-height:700px)]:mt-0 max-md:[@media(max-height:700px)]:mb-2 text-[clamp(36px,min(5.5vw,9svh),80px)] font-[720] leading-none tracking-[-0.065em]"
       >
         What I build
       </h2>
-      <div className="grid auto-rows-fr gap-2 md:grid-cols-2 md:gap-[clamp(10px,2svh,20px)]">
+      <div className="grid grow auto-rows-fr gap-[clamp(8px,1.5svh,16px)] md:grid-cols-2 md:gap-[clamp(12px,2.5svh,28px)]">
         {profile.services.map(([name, fallback], i) => (
           <article
             key={name}
             data-reveal
-            className="group grid grid-cols-[minmax(0,1fr)_44px] md:grid-cols-[minmax(0,1fr)_min(24%,19svh)] items-center gap-x-3 gap-y-1 rounded-2xl md:rounded-[22px] border border-white/15 bg-[var(--surface)] px-4 py-3 max-md:py-[min(1.2svh,12px)] max-md:[@media(max-height:700px)]:grid-cols-[minmax(0,1fr)_24px] max-md:[@media(max-height:700px)]:px-3 text-white [--surface:#101010] md:px-[clamp(16px,2vw,36px)] md:py-[clamp(12px,3.3svh,38px)] hover:border-white/40"
+            className="group my-[5px] grid grid-cols-[minmax(0,1fr)_44px] md:grid-cols-[minmax(0,1fr)_min(24%,19svh)] items-center content-center gap-x-3 gap-y-[clamp(5px,1svh,12px)] rounded-2xl md:rounded-[22px] border border-white/15 bg-[var(--surface)] px-4 py-[clamp(3px,calc(6svh-40px),19px)] max-md:[@media(max-height:700px)]:grid-cols-[minmax(0,1fr)_24px] max-md:[@media(max-height:700px)]:px-3 text-white [--surface:#101010] md:px-[clamp(16px,2vw,36px)] md:py-[clamp(11px,calc(7svh-31px),45px)] hover:border-white/40"
           >
             <div className="max-md:contents">
               <span className="font-mono block text-xs tracking-widest opacity-65 max-md:hidden">
                 0{i + 1} /
               </span>
-              <h3 className="text-[clamp(18px,4.9vw,22px)] max-md:[@media(max-height:700px)]:text-[17px] md:mt-[min(2svh,20px)] md:text-[clamp(20px,min(2.2vw,4.5svh),36px)] font-[650] leading-[1.06] tracking-[-0.05em] text-balance">
+              <h3 className="text-[clamp(18px,4.9vw,22px)] max-md:[@media(max-height:700px)]:text-[17px] md:mt-[clamp(12px,2.6svh,32px)] md:text-[clamp(20px,min(2.2vw,4.5svh),36px)] font-[650] leading-[1.16] tracking-[-0.05em] text-balance">
                 {name}
               </h3>
-              <p className="text-[clamp(14px,1.1vw,16px)] leading-snug text-white/75 max-md:col-span-full md:mt-[min(1.5svh,12px)] md:max-w-[42ch] md:leading-normal">
+              <p className="text-[clamp(14px,1.1vw,16px)] leading-snug text-white/75 max-md:col-span-full md:mt-[clamp(10px,2svh,22px)] md:max-w-[42ch] md:leading-[1.6]">
                 {descriptions.get(name) || fallback}
               </p>
             </div>
