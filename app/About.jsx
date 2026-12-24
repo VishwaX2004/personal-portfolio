@@ -1,6 +1,5 @@
-import { ArrowUpRight, BadgeCheck, Mail, GraduationCap, MapPin } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, GraduationCap, MapPin } from "lucide-react";
 import { Skills } from "./Widgets.jsx";
-import { contactEmail } from "../lib/contact.js";
 import { about } from "../lib/content.js";
 
 export default function About({ profile }) {
@@ -14,7 +13,7 @@ export default function About({ profile }) {
     <section
       id="about"
       aria-labelledby="about-name"
-      className="mx-auto flex min-h-[calc(100svh_-_var(--header-height))] w-[min(87%,1240px)] flex-col justify-evenly py-[clamp(12px,2.6svh,36px)] max-md:w-[92%] max-md:py-[1.5svh] [@media(max-height:620px)]:py-1 short:w-[94%]"
+      className="mx-auto flex min-h-[calc(100svh_-_72px)] w-[min(87%,1240px)] flex-col justify-evenly py-[clamp(12px,2.6svh,36px)] compact:-scroll-mt-3 compact:min-h-[calc(100svh_-_60px)] short:-scroll-mt-[26px] short:min-h-[calc(100svh_-_46px)] max-md:w-[92%] max-md:py-[1.5svh] [@media(max-height:620px)]:py-1 short:w-[94%]"
     >
       <div className="flex items-center gap-5 max-md:[@media(max-height:710px)]:hidden short:hidden">
         <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-400 uppercase">
@@ -36,15 +35,11 @@ export default function About({ profile }) {
               {last.join(" ")}
             </span>
           </h2>
-          <div className="mt-[3svh] flex items-center gap-2 text-[15px] max-md:mt-1 max-md:text-sm text-zinc-400">
+          <div className="mt-[3svh] flex items-center gap-2 text-[15px] max-md:mt-[1.2svh] max-md:text-sm text-zinc-400">
             <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
             {about.city}, {profile.location}
           </div>
-          <a href={"mailto:" + contactEmail} className="mt-2 max-md:mt-1 flex w-fit items-center gap-2 text-sm max-md:text-xs text-zinc-300 hover:text-white hover:underline underline-offset-4 short:text-[11px]">
-            <Mail size={16} strokeWidth={1.6} aria-hidden="true" />
-            {contactEmail}
-          </a>
-          <div className="mt-[2.5svh] flex flex-wrap gap-3 max-md:mt-1 max-md:gap-2">
+          <div className="mt-[4svh] flex flex-wrap gap-3 max-md:mt-[2svh] max-md:gap-2">
             {[["LinkedIn", linkedin], ["GitHub", about.github]].map(([label, href]) => (
               <a
                 key={label}
